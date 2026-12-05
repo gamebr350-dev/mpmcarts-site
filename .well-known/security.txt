@@ -1,0 +1,6 @@
+Contact: https://wa.me/5535998685089
+Contact: https://instagram.com/mpmc.arts
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://mpmcarts.com.br/.well-known/security.txt
+Policy: https://mpmcarts.com.br/privacidade/

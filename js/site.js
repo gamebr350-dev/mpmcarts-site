@@ -135,7 +135,7 @@ const rv = $('#revs');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 if (AVALIACOES.length) {
   rv.className = 'revs';
-  rv.innerHTML = AVALIACOES.map(a => `<article class="rev"><div class="stars" aria-label="Nota ${a.nota} de 5">${'★'.repeat(a.nota)}${'☆'.repeat(5 - a.nota)}</div><blockquote>${esc(a.texto)}</blockquote><cite>${esc(a.nome)}<span>${esc(a.negocio)}</span></cite></article>`).join('');
+  rv.innerHTML = AVALIACOES.map(a => ({...a, nota: Math.max(1, Math.min(5, Math.round(Number(a.nota) || 5)))})).map(a => `<article class="rev"><div class="stars" aria-label="Nota ${a.nota} de 5">${'★'.repeat(a.nota)}${'☆'.repeat(5 - a.nota)}</div><blockquote>${esc(a.texto)}</blockquote><cite>${esc(a.nome)}<span>${esc(a.negocio)}</span></cite></article>`).join('');
 } else {
   rv.innerHTML = `<div class="rev-empty"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><div><h3>Esta área está sendo preparada.</h3><p>Estamos atendendo os primeiros clientes. As avaliações aparecem aqui assim que forem enviadas e autorizadas por eles.</p></div><a class="btn btn-g" href="${waLink('Olá! Sou cliente da MPMC ARTS e quero deixar minha avaliação.')}" target="_blank" rel="noopener">Já é cliente? Avalie</a></div>`;
 }
