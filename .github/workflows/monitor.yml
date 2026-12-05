@@ -29,18 +29,22 @@ jobs:
           echo "Expira em: $end"
           left=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
           echo "Dias restantes: $left"; test "$left" -gt 14
-      - name: DNS sem alteracoes inesperadas
+      - name: DNS sem alteracoes inesperadas (Cloudflare)
         run: |
           set -e
           ns=$(dig +short NS mpmcarts.com.br | sort | tr '\n' ' ')
-          a=$(dig +short A mpmcarts.com.br | sort | tr '\n' ' ')
-          www=$(dig +short CNAME www.mpmcarts.com.br)
           ds=$(dig +short DS mpmcarts.com.br | awk '{print $1}')
-          echo "NS: $ns"; echo "A: $a"; echo "WWW: $www"; echo "DS keytag: $ds"
-          test "$ns" = "e.sec.dns.br. f.sec.dns.br. "
-          test "$a" = "185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153 "
-          test "$www" = "gamebr350-dev.github.io."
-          test -n "$ds" || { echo "DNSSEC (DS) sumiu"; exit 1; }
+          ad=$(dig +dnssec mpmcarts.com.br A @1.1.1.1 | grep -c ' ad' || true)
+          echo "NS: $ns"; echo "DS keytag: $ds"; echo "AD flag: $ad"
+          test "$ns" = "adam.ns.cloudflare.com. amanda.ns.cloudflare.com. "
+          test "$ds" = "2371" || { echo "DS diferente do esperado (2371)"; exit 1; }
+          test "$ad" -ge 1 || { echo "Resposta DNS nao validada por DNSSEC"; exit 1; }
+      - name: Cabecalhos de seguranca presentes
+        run: |
+          h=$(curl -sI --max-time 30 https://mpmcarts.com.br/ | tr -d '\r')
+          echo "$h" | grep -iE '^(strict-transport-security|x-content-type-options|permissions-policy|content-security-policy|server):'
+          echo "$h" | grep -qi '^strict-transport-security:' || { echo "HSTS ausente"; exit 1; }
+          echo "$h" | grep -qi '^x-content-type-options: nosniff' || { echo "nosniff ausente"; exit 1; }
       - name: Conteudo publicado igual ao repositorio
         run: |
           live=$(sha256sum /tmp/live.html | cut -d' ' -f1)
