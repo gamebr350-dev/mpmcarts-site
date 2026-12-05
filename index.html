@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPMC ARTS | Design, sites e IA</title>
+<meta name="description" content="MPMC ARTS: artes para redes sociais, vídeos, identidade visual, sites e agente de IA no WhatsApp. Passos MG, atendimento em todo o Brasil.">
+<meta property="og:title" content="MPMC ARTS | Transforme sua marca">
+<meta property="og:description" content="Design, sites e agente de IA no WhatsApp para o seu negócio vender mais.">
+<meta property="og:image" content="img/id-final.webp">
+<meta name="theme-color" content="#06040b">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06040b;--bg2:#0d0918;--card:#110c1d;--line:rgba(155,77,255,.16);--line2:rgba(255,255,255,.07);--roxo:#6d1da2;--roxo2:#9b4dff;--lil:#c9a8ff;--prata:#c4c3cf;--branco:#f5f4fa;--muted:#8c86a0;--wa:#25d366;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--branco);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,92%);margin:auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--lil)}
+.gridbg{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 75%);animation:gridmove 20s linear infinite}
+@keyframes gridmove{to{background-position:0 64px,64px 0}}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--roxo),var(--roxo2),var(--lil));z-index:99}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+header.sc{background:rgba(6,4,11,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:14px}
+.brand img{height:30px;filter:drop-shadow(0 0 10px rgba(155,77,255,.6))}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:13px;font-weight:500;color:var(--prata)}
+.nav ul a{position:relative}
+.nav ul a:after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--roxo2);transition:.3s}
+.nav ul a:hover:after{width:100%}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:12px;font-weight:700;font-size:15px;transition:.25s;overflow:hidden;white-space:nowrap}
+.btn-p{background:linear-gradient(135deg,var(--roxo),var(--roxo2));box-shadow:0 0 0 1px rgba(201,168,255,.3) inset,0 10px 40px rgba(109,29,162,.5)}
+.btn-p:before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{60%,100%{left:140%}}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(201,168,255,.5) inset,0 16px 50px rgba(155,77,255,.6)}
+.btn-g{border:1px solid var(--line);color:var(--prata);background:rgba(255,255,255,.02)}
+.btn-g:hover{border-color:var(--roxo2);color:#fff}
+.nav .btn{padding:10px 18px;font-size:13px}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(155,77,255,.06);margin-bottom:26px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3dff9a;box-shadow:0 0 10px #3dff9a;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(40px,6.2vw,80px);line-height:1.02;font-weight:900;letter-spacing:-.035em;min-height:2.1em}
+.rot{color:transparent;background:linear-gradient(90deg,var(--roxo2),var(--lil),var(--roxo2));background-size:200%;-webkit-background-clip:text;background-clip:text;animation:grad 4s linear infinite}
+@keyframes grad{to{background-position:200%}}
+.caret{display:inline-block;width:4px;height:.85em;background:var(--roxo2);margin-left:6px;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--prata);font-size:18px;margin:26px 0 34px;max-width:540px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.kpis{display:flex;gap:40px;margin-top:46px;flex-wrap:wrap}
+.kpis div{border-left:1px solid var(--line);padding-left:16px}
+.kpis b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.kpis div>span{font-size:12px;color:var(--muted)}
+.orb{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:auto;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--roxo2),transparent 35%,transparent 60%,var(--lil),transparent);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%,#000 68.5%,transparent 69.5%);mask:radial-gradient(circle,transparent 66%,#000 67%,#000 68.5%,transparent 69.5%);animation:spin 9s linear infinite}
+.ring.r2{inset:9%;animation-duration:14s;animation-direction:reverse;opacity:.6}
+.ring.r3{inset:-6%;opacity:.25;animation-duration:22s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(155,77,255,.55),transparent 70%);filter:blur(30px);animation:breath 4s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.15);opacity:.7}}
+.orb img{position:relative;width:54%;filter:drop-shadow(0 0 30px rgba(155,77,255,.8)) brightness(1.35);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(-2deg)}}
+.tagf{position:absolute;font-family:var(--mono);font-size:11px;color:var(--lil);border:1px solid var(--line);background:rgba(13,9,24,.8);backdrop-filter:blur(6px);padding:6px 10px;border-radius:8px;animation:float 7s ease-in-out infinite}
+.tagf.a{top:12%;left:-2%}.tagf.b{top:46%;right:-6%;animation-delay:-2s}.tagf.c{bottom:10%;left:6%;animation-delay:-4s}
+.marq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
+.mtrack{display:flex;gap:46px;width:max-content;animation:mq 30s linear infinite;font-weight:800;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--prata)}
+.mtrack span:nth-child(even){color:var(--roxo2);font-weight:300}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0;position:relative}
+.head{max-width:700px;margin-bottom:56px}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin-top:12px}
+h2 em{font-style:normal;color:var(--roxo2)}
+.head p{color:var(--muted);font-size:17px;margin-top:16px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.l{transform:translateX(-50px)}.rv.r{transform:translateX(50px)}
+.rv.l.in,.rv.r.in{transform:none}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-bottom:120px}
+.feat.inv .fimg{order:2}
+.fimg{perspective:1000px}
+.tilt{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .2s ease-out;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 60px rgba(109,29,162,.18)}
+.tilt:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),transparent 45%);pointer-events:none}
+.ftxt .num{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ftxt h3{font-size:clamp(28px,3.2vw,40px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:12px 0 14px}
+.ftxt>p{color:var(--prata);font-size:16px}
+.bens{list-style:none;margin:22px 0;display:grid;gap:10px}
+.bens li{display:flex;gap:12px;align-items:flex-start;color:var(--prata);font-size:15px}
+.bens li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:5px;background:linear-gradient(135deg,var(--roxo),var(--roxo2));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.preco{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0}
+.preco div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:15px;background:rgba(255,255,255,.015)}
+.preco div+div{border-top:1px solid var(--line2)}
+.preco b{white-space:nowrap;font-weight:700}
+.preco s{color:var(--muted);font-weight:400;font-size:13px;margin-right:8px}
+.motiva{position:relative;padding:18px 20px 18px 22px;border-radius:14px;background:linear-gradient(135deg,rgba(109,29,162,.22),rgba(155,77,255,.06));border:1px solid rgba(155,77,255,.35);margin-bottom:24px;overflow:hidden}
+.motiva:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--roxo2),var(--lil));animation:pulse 2.5s ease-in-out infinite}
+.motiva small{display:block;font-family:var(--mono);font-size:11px;color:var(--lil);margin-bottom:4px;letter-spacing:.06em}
+.motiva p{font-size:15.5px;font-weight:600;color:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;color:#fff;background:rgba(155,77,255,.18);border:1px solid rgba(155,77,255,.5);padding:5px 11px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--lil);animation:pulse 1.2s infinite}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{position:relative;border-radius:20px;padding:1px;background:linear-gradient(160deg,var(--line),transparent 60%);transition:transform .35s,background .35s}
+.card:hover{transform:translateY(-8px);background:linear-gradient(160deg,var(--roxo2),transparent 70%)}
+.card .in{height:100%;border-radius:19px;background:var(--card);padding:26px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card .in:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,-100px) var(--my,-100px),rgba(155,77,255,.16),transparent 40%);pointer-events:none}
+.ico{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:18px;background:rgba(155,77,255,.08)}
+.ico svg{width:22px;height:22px;stroke:var(--lil);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h4{font-size:19px;font-weight:800;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px;flex:1}
+.card .mv{margin-top:16px;font-size:13.5px;font-weight:600;color:#fff;border-top:1px dashed var(--line);padding-top:14px}
+.card .pr{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--lil)}
+.idsec{background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
+.strip{display:flex;gap:22px;width:max-content;animation:mq 55s linear infinite}
+.strip:hover{animation-play-state:paused}
+.strip img{height:380px;width:auto;border-radius:18px;border:1px solid var(--line);transition:transform .4s}
+.strip img:hover{transform:scale(1.04)}
+.port{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.port .it{border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;aspect-ratio:1}
+.port .it img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .6s;filter:saturate(.85)}
+.port .it:hover img{transform:scale(1.08);filter:saturate(1.1)}
+.port .it.big{grid-column:span 2;grid-row:span 2}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.steps:before{content:"";position:absolute;top:22px;left:4%;right:4%;height:1px;background:var(--line)}
+.steps:after{content:"";position:absolute;top:22px;left:4%;height:1px;width:0;background:linear-gradient(90deg,var(--roxo),var(--lil));transition:width 2s ease .4s;box-shadow:0 0 12px var(--roxo2)}
+.steps.go:after{width:92%}
+.st{padding:0 18px;position:relative}
+.st .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:13px;background:var(--bg);border:1px solid var(--roxo2);color:var(--lil);margin-bottom:20px;position:relative;z-index:1;box-shadow:0 0 20px rgba(155,77,255,.35)}
+.st h4{font-size:17px;margin-bottom:6px}
+.st p{color:var(--muted);font-size:14px}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.about p{color:var(--prata);margin-top:18px}
+.cta{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);display:grid;grid-template-columns:1.2fr .8fr;background:var(--bg2)}
+.cta .t{padding:64px 56px;position:relative;z-index:1}
+.cta .t p{color:var(--prata);margin:16px 0 30px;max-width:460px}
+.cta .im{background:url(img/id-advertising.webp) center/cover;min-height:340px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.cta:before{content:"";position:absolute;width:500px;height:500px;left:-150px;top:-200px;background:radial-gradient(circle,rgba(109,29,162,.5),transparent 70%);animation:breath 6s ease-in-out infinite}
+footer{padding:46px 0 36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:110px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot a:hover{color:#fff}
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+.wa svg{width:30px;height:30px;fill:#fff}
+.lb{position:fixed;inset:0;background:rgba(4,2,8,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;cursor:zoom-out}
+.lb.on{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.lb img{max-height:92vh;max-width:92vw;border-radius:14px}
+@media(max-width:980px){
+ .nav ul{display:none}
+ .hgrid,.feat,.about,.cta{grid-template-columns:1fr}
+ .feat{gap:34px;margin-bottom:80px}
+ .feat.inv .fimg{order:0}
+ .orb{max-width:300px}
+ .cards,.port{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:1fr 1fr;gap:34px 0}
+ .steps:before,.steps:after{display:none}
+ .cta .t{padding:44px 26px}
+ .cta .im{min-height:260px;-webkit-mask-image:linear-gradient(transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%)}
+ .strip img{height:280px}
+ section{padding:80px 0}
+}
+@media(max-width:560px){
+ .cards{grid-template-columns:1fr}
+ .kpis{gap:20px}
+ .kpis b{font-size:24px}
+ .tagf{display:none}
+ .lead{font-size:16px}
+ .hero{min-height:auto}
+ .chip{margin:8px 0 0;display:flex;width:max-content}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="gridbg"></div>
+<div id="prog"></div>
+<header id="hd">
+ <div class="wrap nav">
+  <a href="#" class="brand"><img src="img/logo.png" alt="MPMC ARTS">MPMC.ARTS</a>
+  <ul>
+   <li><a href="#servicos">Serviços</a></li>
+   <li><a href="#identidade">Identidade</a></li>
+   <li><a href="#portfolio">Portfólio</a></li>
+   <li><a href="#processo">Processo</a></li>
+   <li><a href="#sobre">Sobre</a></li>
+  </ul>
+  <a class="btn btn-p" href="https://wa.me/5535998685089?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MPMC%20ARTS" target="_blank" rel="noopener">Orçamento</a>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <canvas id="net" aria-hidden="true"></canvas>
+ <div class="wrap hgrid">
+  <div>
+   <div class="status rv"><span class="dot"></span><span class="mono">AGENDA ABERTA · 60% OFF EM SITES E IA</span></div>
+   <h1 class="rv">Sua marca com<br><span class="rot" id="rot">design que vende</span><span class="caret"></span></h1>
+   <p class="lead rv">Artes, vídeos, identidade visual, sites e um agente de IA que atende seu WhatsApp 24h. Tudo num lugar só, com preço claro e atendimento direto comigo.</p>
+   <div class="ctas rv">
+    <a class="btn btn-p" href="https://wa.me/5535998685089?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank" rel="noopener">Quero meu orçamento →</a>
+    <a class="btn btn-g" href="#servicos">Ver serviços</a>
+   </div>
+   <div class="kpis rv">
+    <div><b><span class="cnt" data-n="48">48</span>h</b><span>entrega das artes</span></div>
+    <div><b><span class="cnt" data-n="24">24</span>/7</b><span>IA atendendo seu cliente</span></div>
+    <div><b><span class="cnt" data-n="60">60</span>%</b><span>OFF para os 5 primeiros</span></div>
+   </div>
+  </div>
+  <div class="orb rv r" aria-hidden="true">
+   <div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div><div class="glow"></div>
+   <img src="img/logo.png" alt="">
+   <span class="tagf a">&lt;design /&gt;</span>
+   <span class="tagf b">ia.whatsapp()</span>
+   <span class="tagf c">site.online ✓</span>
+  </div>
+ </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="mtrack">
+ <span>Posts</span><span>✦</span><span>Stories</span><span>✦</span><span>Reels</span><span>✦</span><span>Identidade visual</span><span>✦</span><span>Sites</span><span>✦</span><span>Agente de IA</span><span>✦</span><span>Anúncios</span><span>✦</span><span>Thumbnails</span><span>✦</span>
+ <span>Posts</span><span>✦</span><span>Stories</span><span>✦</span><span>Reels</span><span>✦</span><span>Identidade visual</span><span>✦</span><span>Sites</span><span>✦</span><span>Agente de IA</span><span>✦</span><span>Anúncios</span><span>✦</span><span>Thumbnails</span><span>✦</span>
+</div></div>
+
+<section id="servicos">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="mono">// SERVIÇOS</div>
+   <h2>Tudo que seu negócio precisa para <em>aparecer e vender</em>.</h2>
+   <p>Escolha um serviço ou junte vários. Começa com 50% no Pix e o restante na entrega.</p>
+  </div>
+
+  <div class="feat">
+   <div class="fimg rv l"><div class="tilt"><img src="img/agente-ia.webp" alt="Arte do serviço agente de IA no WhatsApp"></div></div>
+   <div class="ftxt rv r">
+    <div class="num">01 / AGENTE DE IA NO WHATSAPP<span class="chip"><i></i>60% OFF</span></div>
+    <h3>Seu WhatsApp atendendo 24 horas, até de madrugada.</h3>
+    <p>Um assistente inteligente que conversa como gente, com as informações do seu negócio.</p>
+    <ul class="bens">
+     <li>Responde na hora, mesmo quando você está ocupado ou dormindo</li>
+     <li>Agenda horários e lembra o cliente</li>
+     <li>Tira dúvidas de preço, horário e entrega</li>
+    </ul>
+    <div class="preco">
+     <div>Implantação <b><s>R$ 900</s>R$ 360</b></div>
+     <div>Mensalidade (servidor, sistema e IA) <b>R$ 150/mês</b></div>
+    </div>
+    <div class="motiva"><small>POR QUE FECHAR AGORA</small><p>Cada mensagem que fica sem resposta é um cliente indo para o concorrente. Com a IA, ninguém mais fica esperando.</p></div>
+    <a class="btn btn-p" href="https://wa.me/5535998685089?text=Ol%C3%A1!%20Quero%20o%20agente%20de%20IA%20no%20WhatsApp" target="_blank" rel="noopener">Quero meu agente de IA →</a>
+   </div>
+  </div>
+
+  <div class="feat inv">
+   <div class="fimg rv r"><div class="tilt"><img src="img/sites.webp" alt="Arte do serviço criação de sites"></div></div>
+   <div class="ftxt rv l">
+    <div class="num">02 / CRIAÇÃO DE SITES<span class="chip"><i></i>60% OFF</span></div>
+    <h3>Seu negócio aberto no Google, 24 horas por dia.</h3>
+    <p>Site rápido, bonito no celular, com WhatsApp, fotos, mapa e horários.</p>
+    <ul class="bens">
+     <li>Te acham quando procuram no Google</li>
+     <li>Tudo num link só para colocar na bio e no WhatsApp</li>
+     <li>Mais confiança: negócio com site parece maior e mais sério</li>
+    </ul>
+    <div class="preco">
+     <div>Site de 1 página <b><s>R$ 600</s>R$ 240</b></div>
+     <div>Site de até 5 páginas <b><s>R$ 1.200</s>R$ 480</b></div>
+     <div>Manutenção e hospedagem <b>R$ 59/mês</b></div>
+     <div>Domínio .com.br (preço de custo) <b>R$ 40/ano</b></div>
+    </div>
+    <div class="motiva"><small>POR QUE FECHAR AGORA</small><p>Quem procura no Google e não te encontra compra de outro. E o desconto de 60% vale só para os 5 primeiros clientes.</p></div>
+    <a class="btn btn-p" href="https://wa.me/5535998685089?text=Ol%C3%A1!%20Quero%20um%20site" target="_blank" rel="noopener">Quero meu site →</a>
+   </div>
+  </div>
+
+  <div class="feat">
+   <div class="fimg rv l"><div class="tilt"><img src="img/artes-videos.webp" alt="Arte do serviço artes e vídeos"></div></div>
+   <div class="ftxt rv r">
+    <div class="num">03 / ARTES E VÍDEOS PARA REDES SOCIAIS</div>
+    <h3>Instagram que faz o cliente chamar.</h3>
+    <p>Posts, stories e reels com a cara da sua marca, prontos para postar.</p>
+    <ul class="bens">
+     <li>Cara de marca profissional: o cliente julga pelo perfil</li>
+     <li>Vídeos curtos alcançam quem ainda não te segue</li>
+     <li>Post toda semana sem você quebrar a cabeça</li>
+    </ul>
+    <div class="preco">
+     <div>5 posts <b>R$ 150</b></div>
+     <div>8 posts + 4 stories <b>R$ 250</b></div>
+     <div>Completo + 2 vídeos curtos <b>R$ 400</b></div>
+    </div>
+    <div class="motiva"><small>POR QUE FECHAR AGORA</small><p>Seu cliente decide em 3 segundos se confia em você. Com entrega em até 48h, na semana que vem seu perfil já está outro.</p></div>
+    <a class="btn btn-p" href="https://wa.me/5535998685089?text=Ol%C3%A1!%20Quero%20artes%20para%20o%20Instagram" target="_blank" rel="noopener">Quero minhas artes →</a>
+   </div>
+  </div>
+
+  <div class="head rv" style="margin-bottom:36px">
+   <div class="mono">// MAIS SERVIÇOS</div>
+   <h2>E também.</h2>
+  </div>
+  <div class="cards">
+   <div class="card rv"><div class="in">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 3 8l9 14 9-14z"/><path d="M3 8h18M12 2v20"/></svg></div>
+    <h4>Identidade visual e logo</h4>
+    <p>Logo, paleta, tipografia e aplicações para sua marca ser reconhecida de longe.</p>
+    <div class="mv">Marca forte é lembrada e pode cobrar mais.</div>
+    <div class="pr">orçamento no WhatsApp</div>
+   </div></div>
+   <div class="card rv"><div class="in">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11v2l13 5V6z"/><path d="M16 9a3 3 0 0 1 0 6M6 14l1 5h3l-1-4"/></svg></div>
+    <h4>Anúncios e banners</h4>
+    <p>Artes para tráfego pago, promoções e datas especiais, pensadas para converter.</p>
+    <div class="mv">Anúncio bonito que não vende é dinheiro jogado fora.</div>
+    <div class="pr">orçamento no WhatsApp</div>
+   </div></div>
+   <div class="card rv"><div class="in">
+    <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="m10 9 5 2-5 2z"/><path d="M8 21h8"/></svg></div>
+    <h4>Thumbnails</h4>
+    <p>Capas para YouTube e reels que se destacam no meio de tantas outras.</p>
+    <div class="mv">A capa decide o clique. Sem clique, não tem visualização.</div>
+    <div class="pr">orçamento no WhatsApp</div>
+   </div></div>
+   <div class="card rv"><div class="in">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <h4>Artes com IA</h4>
+    <p>Imagens e cenários criados com inteligência artificial para produtos e campanhas.</p>
+    <div class="mv">Visual de estúdio sem pagar sessão de fotos.</div>
+    <div class="pr">orçamento no WhatsApp</div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<section id="identidade" class="idsec">
+ <div class="wrap"><div class="head rv">
+  <div class="mono">// IDENTIDADE VISUAL MPMC</div>
+  <h2>O mesmo cuidado que dou à <em>minha marca</em>, eu dou à sua.</h2>
+  <p>Logo, paleta, tipografia e aplicações da MPMC ARTS. É esse padrão que você recebe.</p>
+ </div></div>
+ <div class="strip">
+  <img src="img/id-cover.webp" alt="Identidade visual premium"><img src="img/id-concept.webp" alt="Design que transmite confiança"><img src="img/id-logo.webp" alt="Logo MPMC"><img src="img/branding.webp" alt="Paleta e tipografia"><img src="img/id-applications.webp" alt="Aplicações da marca"><img src="img/id-social.webp" alt="Presença digital"><img src="img/id-advertising.webp" alt="Painel publicitário"><img src="img/id-final.webp" alt="MPMC.ARTS transforme sua marca">
+  <img src="img/id-cover.webp" alt="" aria-hidden="true"><img src="img/id-concept.webp" alt="" aria-hidden="true"><img src="img/id-logo.webp" alt="" aria-hidden="true"><img src="img/branding.webp" alt="" aria-hidden="true"><img src="img/id-applications.webp" alt="" aria-hidden="true"><img src="img/id-social.webp" alt="" aria-hidden="true"><img src="img/id-advertising.webp" alt="" aria-hidden="true"><img src="img/id-final.webp" alt="" aria-hidden="true">
+ </div>
+</section>
+
+<section id="portfolio">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="mono">// PORTFÓLIO</div>
+   <h2>Trabalhos <em>recentes</em>.</h2>
+   <p>Posts e anúncios criados no estúdio. Toque para ampliar.</p>
+  </div>
+  <div class="port">
+   <div class="it big rv"><img loading="lazy" src="img/design-que-vende.webp" alt="Anúncio Design que vende"></div>
+   <div class="it rv"><img loading="lazy" src="img/sem-vendas.webp" alt="Anúncio Sem vendas?"></div>
+   <div class="it rv"><img loading="lazy" src="img/antes-depois.webp" alt="Anúncio Antes e depois"></div>
+   <div class="it rv"><img loading="lazy" src="img/instagram-fraco.webp" alt="Anúncio Seu Instagram está fraco?"></div>
+   <div class="it rv"><img loading="lazy" src="img/luxury.webp" alt="Anúncio linha premium"></div>
+   <div class="it rv"><img loading="lazy" src="img/agenda-aberta.webp" alt="Anúncio Agenda aberta"></div>
+   <div class="it rv"><img loading="lazy" src="img/banner-promo.webp" alt="Banner promocional"></div>
+   <div class="it rv"><img loading="lazy" src="img/id-social.webp" alt="Presença digital"></div>
+   <div class="it rv"><img loading="lazy" src="img/id-applications.webp" alt="Aplicações de marca"></div>
+  </div>
+ </div>
+</section>
+
+<section id="processo" style="padding-top:20px">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="mono">// PROCESSO</div>
+   <h2>Do primeiro “oi” à <em>entrega</em>.</h2>
+  </div>
+  <div class="steps rv" id="steps">
+   <div class="st"><div class="n">01</div><h4>Conversa</h4><p>Você me chama no WhatsApp e conta sobre o seu negócio.</p></div>
+   <div class="st"><div class="n">02</div><h4>Proposta</h4><p>Monto o pacote certo e envio o valor fechado, com todas as taxas.</p></div>
+   <div class="st"><div class="n">03</div><h4>Criação</h4><p>50% no Pix para começar. Você acompanha e aprova cada etapa.</p></div>
+   <div class="st"><div class="n">04</div><h4>Entrega</h4><p>Tudo pronto para usar. O restante você paga na entrega.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="sobre">
+ <div class="wrap about">
+  <div class="fimg rv l"><div class="tilt"><img loading="lazy" src="img/id-concept.webp" alt="Design que transmite confiança"></div></div>
+  <div class="rv r">
+   <div class="mono">// SOBRE</div>
+   <h2>Oi, eu sou o <em>Marcos</em>.</h2>
+   <p>Sou designer gráfico em Passos, MG, e criei a MPMC ARTS para ajudar pequenos negócios a terem uma imagem profissional e a venderem mais pela internet.</p>
+   <p>Estou montando meu portfólio, então cada cliente recebe atenção total, atendimento direto comigo e preço justo. Sem letra miúda: mensalidades e taxas você sabe desde o início.</p>
+   <ul class="bens">
+    <li>Atendimento direto, sem intermediário</li>
+    <li>Atendo Passos e todo o Brasil, 100% online</li>
+    <li>Estratégia, design e tecnologia no mesmo lugar</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<div class="wrap">
+ <div class="cta rv">
+  <div class="t">
+   <div class="mono">// VAMOS CONVERSAR?</div>
+   <h2>Transforme sua marca <em>hoje</em>.</h2>
+   <p>Me chama no WhatsApp e receba uma proposta sem compromisso. O desconto de 60% em sites e IA é só para os 5 primeiros.</p>
+   <a class="btn btn-p" href="https://wa.me/5535998685089?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MPMC%20ARTS" target="_blank" rel="noopener">WhatsApp (35) 9 9868-5089 →</a>
+  </div>
+  <div class="im" role="img" aria-label="Painel com a marca MPMC"></div>
+ </div>
+</div>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <div class="brand"><img src="img/logo.png" alt="">MPMC.ARTS</div>
+  <div><a href="https://instagram.com/mpmc.arts" target="_blank" rel="noopener">@mpmc.arts</a> · <a href="https://wa.me/5535998685089" target="_blank" rel="noopener">(35) 9 9868-5089</a> · Passos, MG</div>
+  <div class="mono" style="color:var(--muted)">© <span id="ano">2026</span> MPMC ARTS</div>
+ </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5535998685089?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20MPMC%20ARTS" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.getElementById('ano').textContent=new Date().getFullYear();
+const hd=document.getElementById('hd'),pg=document.getElementById('prog');
+const onS=()=>{const h=document.documentElement;hd.classList.toggle('sc',scrollY>20);pg.style.width=(scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'};
+addEventListener('scroll',onS,{passive:true});onS();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='steps')e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.indexOf(el)%6)*90+'ms';io.observe(el)});
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);if(RM)return;const n=+e.target.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
+document.querySelectorAll('.cnt').forEach(c=>co.observe(c));
+const words=['design que vende','sites que aparecem','IA que atende 24h','vídeos que alcançam'];const rot=document.getElementById('rot');
+if(!RM){let wi=0,ci=words[0].length,del=true;const tick=()=>{if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}else{ci++;if(ci>=words[wi].length){del=true;rot.textContent=words[wi];return setTimeout(tick,2200)}}rot.textContent=words[wi].slice(0,ci)||' ';setTimeout(tick,del?35:70)};setTimeout(tick,2600)}
+if(matchMedia('(hover:hover)').matches){
+document.querySelectorAll('.tilt').forEach(t=>{t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.transform=`rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*12}deg) scale(1.02)`;t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%')});t.addEventListener('mouseleave',()=>t.style.transform='')});
+document.querySelectorAll('.card .in').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+}
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.port .it').forEach(i=>i.onclick=()=>{const im=i.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const cv=document.getElementById('net'),cx=cv.getContext('2d');let W=0,H=0,pts=[];const mouse={x:-999,y:-999};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(90,W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+const ro=new ResizeObserver(size);ro.observe(cv);
+cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+cv.parentElement.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-999});
+let vis=true;const vo=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vo.observe(cv);
+const draw=()=>{if(vis){cx.clearRect(0,0,W,H);for(const p of pts){if(!RM){p.x+=p.vx;p.y+=p.vy}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(dm<140&&dm>0){p.x+=(p.x-mouse.x)/dm*.8;p.y+=(p.y-mouse.y)/dm*.8}cx.fillStyle='rgba(201,168,255,.7)';cx.beginPath();cx.arc(p.x,p.y,1.4,0,7);cx.fill()}
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle=`rgba(155,77,255,${(1-d/130)*.35})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}
+if(!RM)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
