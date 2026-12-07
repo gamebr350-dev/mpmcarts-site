@@ -70,7 +70,7 @@ section{padding:clamp(72px,10vw,130px) 0}
 /* Hero */
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,110px);position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-20%;top:-30%;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(139,77,255,.22),transparent);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative}
 .hero .lead{margin:26px 0 36px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;font-size:14px;color:var(--mut)}
@@ -78,16 +78,60 @@ section{padding:clamp(72px,10vw,130px) 0}
 .trust span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--vio)}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
 
-/* Mesa de trabalhos (peça marcante) */
-.desk{position:relative;aspect-ratio:1/1.02;--mx:0;--my:0}
-.desk figure{position:absolute;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);transition:transform .5s cubic-bezier(.2,.7,.2,1);animation:land .9s cubic-bezier(.2,.7,.2,1) both}
-.desk figure:nth-child(1){left:2%;top:10%;width:46%;transform:rotate(-8deg) translate(calc(var(--mx)*-10px),calc(var(--my)*-10px));animation-delay:.05s}
-.desk figure:nth-child(2){right:0;top:2%;width:50%;transform:rotate(6deg) translate(calc(var(--mx)*-6px),calc(var(--my)*-6px));animation-delay:.15s}
-.desk figure:nth-child(3){left:22%;top:26%;width:52%;transform:rotate(-1.5deg) translate(calc(var(--mx)*8px),calc(var(--my)*8px));animation-delay:.25s;z-index:2}
-.desk figure:nth-child(4){right:2%;bottom:3%;width:44%;transform:rotate(4deg) translate(calc(var(--mx)*14px),calc(var(--my)*14px));animation-delay:.35s;z-index:3}
+/* Mesa de trabalhos em 3D (peça marcante) */
+.desk{position:relative;aspect-ratio:1/1.02;--mx:0;--my:0;perspective:1500px}
+.desk .stage{position:absolute;inset:-4% -6% -2% -2%;transform-style:preserve-3d;transform:rotateX(calc(14deg - var(--my)*6deg)) rotateY(calc(-16deg + var(--mx)*12deg)) rotateZ(2deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.desk .floor{position:absolute;left:4%;right:4%;top:8%;bottom:6%;border-radius:24px;background:linear-gradient(140deg,#1b1726,#0d0a14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 60px 90px rgba(0,0,0,.6);transform:translateZ(-60px)}
+.desk .floor:after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,rgba(196,196,206,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,rgba(196,196,206,.05) 0 1px,transparent 1px 28px)}
+.desk figure{position:absolute;border-radius:10px;overflow:hidden;box-shadow:0 30px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07);animation:land .9s cubic-bezier(.2,.7,.2,1) both}
+.desk figure:nth-child(2){left:6%;top:12%;width:42%;transform:translateZ(0) rotate(-7deg);animation-delay:.05s}
+.desk figure:nth-child(3){right:4%;top:6%;width:46%;transform:translateZ(30px) rotate(5deg);animation-delay:.15s}
+.desk figure:nth-child(4){left:24%;top:24%;width:48%;transform:translateZ(90px) rotate(-1.5deg);animation-delay:.25s}
+.desk figure:nth-child(5){right:5%;bottom:8%;width:42%;transform:translateZ(150px) rotate(4deg);animation-delay:.35s}
 @keyframes land{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
-.desk .tagx{position:absolute;left:0;bottom:-4px;font-size:12.5px;color:var(--mut)}
+.desk .tagx{position:absolute;left:0;bottom:-10px;font-size:12.5px;color:var(--mut)}
 @media (max-width:900px){.desk{max-width:520px;margin:10px auto 0;width:100%}}
+
+/* Inclinação 3D genérica */
+[data-tilt]{--rx:0deg;--ry:0deg;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.dev3d{perspective:1600px}
+.dev3d>.in{transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(7deg)}
+.dev3d .mob{transform:translateZ(80px)}
+.dev3d .phone{transform:translateZ(0)}
+.floaty{animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -10px}}
+
+/* Faixas: grafite e prata (paleta da marca) */
+.band-gray{background:linear-gradient(rgba(196,196,206,.07),rgba(196,196,206,.07)),var(--void);border-block:1px solid rgba(196,196,206,.16)}
+.band-gray .fact{background:rgba(196,196,206,.06)}
+/* prata da identidade: #C4C4CE */
+.band-silver{color:#040208;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 6px),#c4c4ce;border:0}
+.band-silver .lead,.band-silver .note,.band-silver .step p,.band-silver .mut{color:#2e2a3a}
+.band-silver .kick{color:#5a00e6}
+.band-silver .step{border-color:rgba(4,2,8,.18)}
+.band-silver .step:before{color:#5a00e6}
+.band-silver .btn.ghost{color:#040208;border-color:rgba(4,2,8,.3)}
+.band-silver .plan{background:#f4f3f8;border-color:rgba(4,2,8,.1);box-shadow:0 20px 40px rgba(4,2,8,.1)}
+.band-silver .plan li{color:#2e2a3a}
+.band-silver .plan li:before{border-color:#5a00e6}
+.band-silver .plan .pn,.band-silver .plan .pr small,.band-silver .plan .pr s{color:#5e596e}
+.band-silver .plan.hl{background:linear-gradient(170deg,#241040,#0d0a14 70%);color:var(--white);border-color:#5a00e6;box-shadow:0 30px 60px rgba(36,16,64,.35)}
+.band-silver .plan.hl li{color:var(--silver)}
+.band-silver .plan.hl li:before{border-color:var(--lil)}
+.band-silver .plan.hl .pn{color:var(--mut)}
+.band-silver .cmp .no{background:rgba(255,255,255,.5);border-color:rgba(4,2,8,.12)}
+.band-silver .cmp .no li{color:#2e2a3a}
+.band-silver .cmp .no li:before{color:#8a8496}
+.band-silver .cmp .yes{background:linear-gradient(170deg,#241040,#0d0a14 75%);color:var(--white);border-color:#5a00e6}
+
+/* Faixa da marca com logo 3D */
+.brand3d{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.gl{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto}
+.gl canvas{position:absolute;inset:0;width:100%;height:100%}
+.gl .fb{position:absolute;inset:18%;width:64%;height:auto;transition:opacity .4s}
+.gl.gl-on .fb{opacity:0}
+.gl:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(139,77,255,.35),transparent)}
+@media (max-width:860px){.brand3d{grid-template-columns:1fr}.gl{max-width:340px}}
 
 /* Caminhos (home) */
 .paths{display:grid;border-top:1px solid var(--line)}

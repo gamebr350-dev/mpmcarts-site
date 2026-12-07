@@ -2,6 +2,35 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var me = document.currentScript, base = me ? me.src.replace(/js\/main\.js.*$/, '') : '/';
+  var fine = window.matchMedia('(pointer: fine)').matches;
+
+  // Logo 3D (Three.js), carregado só quando a área aparece na tela
+  var gl = document.querySelectorAll('[data-3d]');
+  if (gl.length && 'IntersectionObserver' in window) {
+    var glo = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        glo.unobserve(en.target);
+        import(base + 'js/3d/logo3d.js').then(function (m) { m.mount(en.target, base); }).catch(function () {});
+      });
+    }, { rootMargin: '300px' });
+    gl.forEach(function (el) { glo.observe(el); });
+  }
+
+  // Inclinação 3D que segue o ponteiro (cartões e mockups)
+  if (fine && !reduce) {
+    document.querySelectorAll('[data-tilt]').forEach(function (el) {
+      var max = parseFloat(el.getAttribute('data-tilt')) || 6;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--ry', (x * max).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * max).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
+  }
 
   // Menu do celular
   var tog = document.querySelector('.mtog'), menu = document.getElementById('menu');
@@ -19,7 +48,7 @@
 
   // Mesa de trabalhos: leve paralaxe com o ponteiro
   var desk = document.querySelector('[data-desk]');
-  if (desk && !reduce && window.matchMedia('(pointer: fine)').matches) {
+  if (desk && !reduce && fine) {
     window.addEventListener('pointermove', function (e) {
       var x = (e.clientX / window.innerWidth - .5) * 2, y = (e.clientY / window.innerHeight - .5) * 2;
       desk.style.setProperty('--mx', x.toFixed(3));
