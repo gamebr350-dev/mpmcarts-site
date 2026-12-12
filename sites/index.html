@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Criação de sites profissionais para empresas | MPMC ARTS</title>
@@ -19,12 +19,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050309">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://mpmcarts.com.br/#empresa", "name": "MPMC ARTS", "url": "https://mpmcarts.com.br/", "logo": "https://mpmcarts.com.br/img/logo.png", "image": "https://mpmcarts.com.br/img/og.jpg", "description": "Design gráfico, criação de sites e agente de IA para WhatsApp para pequenas e médias empresas.", "telephone": "+55-35-99868-5089", "address": {"@type": "PostalAddress", "addressLocality": "Passos", "addressRegion": "MG", "addressCountry": "BR"}, "areaServed": [{"@type": "City", "name": "Passos"}, {"@type": "Country", "name": "Brasil"}], "sameAs": ["https://instagram.com/mpmc.arts"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O site tem mensalidade?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A manutenção custa R$ 59 por mês e inclui hospedagem, certificado de segurança (SSL), backup e até 2 alterações por mês. Preferimos ser claros: um site precisa de manutenção para continuar no ar, seguro e atualizado."}}, {"@type": "Question", "name": "E o domínio?", "acceptedAnswer": {"@type": "Answer", "text": "O domínio (por exemplo, suaempresa.com.br) custa R$ 40 por ano, repassado a preço de custo, sem lucro em cima."}}, {"@type": "Question", "name": "Quanto tempo leva para ficar pronto?", "acceptedAnswer": {"@type": "Answer", "text": "O prazo é combinado no orçamento, conforme o número de páginas e o conteúdo que você já tem (textos, fotos e logo)."}}, {"@type": "Question", "name": "Preciso ter textos e fotos?", "acceptedAnswer": {"@type": "Answer", "text": "Ajuda, mas não é obrigatório. Escrevemos os textos com você e organizamos as fotos que você tiver."}}, {"@type": "Question", "name": "O site aparece no Google?", "acceptedAnswer": {"@type": "Answer", "text": "Construímos o site com boas práticas de SEO para o Google conseguir encontrar e entender sua empresa. A posição nos resultados depende também da concorrência e do tempo, e ninguém sério pode garantir o primeiro lugar."}}, {"@type": "Question", "name": "Posso pedir mudanças depois?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Até 2 alterações por mês já estão incluídas na manutenção."}}]}]}</script>
 </head>
@@ -90,9 +88,9 @@
 <footer class="ft"><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="../"><img src="../img/logo.png" alt="" width="34" height="30">MPMC ARTS</a><p>Estúdio de design, sites e automação com IA. Passos, MG, com atendimento online para todo o Brasil.</p></div>
-<div><h4>Serviços</h4><ul><li><a href="../servicos/">Artes e design</a></li><li><a href="../agente-ia/">Agente de IA no WhatsApp</a></li><li><a href="../sites/">Criação de sites</a></li></ul></div>
-<div><h4>Contato</h4><ul><li><a href="https://wa.me/5535998685089?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20MPMC%20ARTS." target="_blank" rel="noopener">WhatsApp (35) 9 9868-5089</a></li><li><a href="https://instagram.com/mpmc.arts" target="_blank" rel="noopener">Instagram @mpmc.arts</a></li></ul></div>
-<div><h4>Informações</h4><ul><li><a href="../privacidade/">Política de privacidade</a></li><li>Pagamento: 50% no Pix para começar</li></ul></div>
+<div><p class="ft-h">Serviços</p><ul><li><a href="../servicos/">Artes e design</a></li><li><a href="../agente-ia/">Agente de IA no WhatsApp</a></li><li><a href="../sites/">Criação de sites</a></li></ul></div>
+<div><p class="ft-h">Contato</p><ul><li><a href="https://wa.me/5535998685089?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20MPMC%20ARTS." target="_blank" rel="noopener">WhatsApp (35) 9 9868-5089</a></li><li><a href="https://instagram.com/mpmc.arts" target="_blank" rel="noopener">Instagram @mpmc.arts</a></li></ul></div>
+<div><p class="ft-h">Informações</p><ul><li><a href="../privacidade/">Política de privacidade</a></li><li>Pagamento: 50% no Pix para começar</li></ul></div>
 </div>
 <div class="bot"><span>© <span data-year>2026</span> MPMC ARTS. Todos os direitos reservados.</span><span>Este site foi criado pela própria MPMC ARTS.</span></div>
 </div></footer>
