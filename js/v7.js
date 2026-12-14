@@ -4,6 +4,7 @@ document.documentElement.classList.add('js');
 (function () {
   'use strict';
   var WA = '5535998685089';
+  var SELF = (document.currentScript && document.currentScript.src) || '/js/v7.js';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Avaliações reais: adicione objetos { texto, nome, negocio } somente com autorização de quem escreveu. */
@@ -220,7 +221,7 @@ document.documentElement.classList.add('js');
     function mount(el) {
       if (el.dataset.mounted || el.offsetParent === null) return;
       el.dataset.mounted = '1';
-      var load = hlMod || (hlMod = import('/js/vendor/hairline.min.js'));
+      var load = hlMod || (hlMod = import(new URL('vendor/hairline.min.js', SELF).href));
       load.then(function (m) {
         var fn = m[el.dataset.hairline];
         if (!fn) return;
