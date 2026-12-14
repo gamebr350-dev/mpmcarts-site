@@ -1,0 +1,12 @@
+[
+ {"id":"kora","cat":"Publicidade 3D","f":"3d","name":"KORA Skin","line":"Packshot 3D de produto feito no Blender.","badge":"Projeto conceitual","size":"",
+  "imgs":[["kora-1","Pote de sérum KORA em 3D sobre superfície refletiva roxa"],["kora-2","Versão vertical do packshot KORA para feed"]],
+  "prob":"Marca pequena de cosméticos precisa de foto de produto com cara de marca grande, sem estúdio fotográfico.",
+  "sol":"Modelagem e iluminação 3D no Blender: um packshot para anúncio e um giro de 5 segundos para Reels e stories.",
+  "video":{"src":"/img/pf/kora-giro.mp4","poster":"/img/pf/kora-1-800.webp","label":"Giro 3D do pote KORA"},"link":null},
+ {"id":"nomade-motion","cat":"Motion graphics","f":"motion","name":"Nômade: abertura animada","line":"Revelação da marca em 7 segundos, feita no After Effects.","badge":"Projeto conceitual","size":"",
+  "imgs":[["nomade-motion","Quadro final da animação: logo Nômade Café & Torra"]],
+  "prob":"Logo parado passa despercebido no início de um vídeo ou de um Reels.",
+  "sol":"Animação curta em que o traço do grão de café se desenha e revela o nome e a assinatura da marca.",
+  "video":{"src":"/img/pf/nomade-motion.mp4","poster":"/img/pf/nomade-motion-800.webp","label":"Animação de abertura da marca Nômade"},"link":null}
+]

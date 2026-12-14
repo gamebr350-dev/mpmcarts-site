@@ -184,10 +184,6 @@ WORKS = [
          imgs=[('../id-cover', 'Capa do manual de identidade da MPMC ARTS'), ('../id-applications', 'Aplicação da marca em papelaria'), ('../id-social', 'Aplicação no perfil de rede social')],
          prob='O estúdio precisava de uma marca própria à altura do que entrega.',
          sol='Logo, manual de marca e aplicações em papelaria, celular e mídia exterior.', link=None),
-    dict(id='produto', cat='Anúncios de produto', f='estudio', name='Ring light e fone USB-C', line='Anúncios para venda online.', badge='Peça real', size='',
-         imgs=[('../ring-1', 'Anúncio de ring light'), ('../ring-utilidade', 'Ring light em quatro situações de uso'), ('../fone-1', 'Anúncio de fone USB-C com ficha técnica'), ('../fone-versatil', 'Fone USB-C para trabalho, jogos e corrida')],
-         prob='Produto parecido com o do concorrente precisa mostrar por que vale o clique.',
-         sol='Séries de anúncios com ficha técnica, usos e destaque dos recursos de cada produto.', link=None),
 ]
 PENDING_3D = dict(id='kora', cat='Publicidade 3D', f='3d', name='KORA Skin', line='Packshot 3D de produto em Blender.', badge='Projeto conceitual', size='')
 PENDING_MOTION = dict(id='nomade-motion', cat='Motion graphics', f='motion', name='Nômade: abertura animada', line='Revelação da marca em vídeo curto.', badge='Projeto conceitual', size='')
