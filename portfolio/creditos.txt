@@ -1,0 +1,20 @@
+Créditos de imagens: portfólio conceitual da MPMC ARTS (dezembro de 2026)
+
+Logos, layouts, cartazes, telas de aplicativos, identidade Nômade Café & Torra, site Odonto Clara
+e as marcas Brasa 77, Navalha Norte, Vértice, Nômade, Odonto Clara e KORA Skin: criação da MPMC ARTS.
+Todas essas marcas são fictícias.
+
+Fotografias usadas dentro das peças conceituais: Unsplash, sob a Licença Unsplash
+(https://unsplash.com/license). Arquivos de origem:
+- https://images.unsplash.com/photo-1568901346375-23c9450c58cd (hambúrguer, fundo escuro)
+- https://images.unsplash.com/photo-1571091718767-18b5b1457add (hambúrguer na tábua)
+- https://images.unsplash.com/photo-1513104890138-7c749659a591 (pizza)
+- https://images.unsplash.com/photo-1512621776951-a57141f2eefd (bowl de salada)
+- https://images.unsplash.com/photo-1599351431202-1e0f0137899a (barbeiro fazendo corte)
+- https://images.unsplash.com/photo-1585747860715-2ba37e788b70 (interior de barbearia)
+- https://images.unsplash.com/photo-1515886657613-9f3515b0c78f (modelo com conjunto amarelo)
+- https://images.unsplash.com/photo-1490481651871-ab68de25d43d (arara de roupas)
+- https://images.unsplash.com/photo-1447933601403-0c6688de566e (grãos de café)
+- https://images.unsplash.com/photo-1629909613654-28e377c37b09 (consultório odontológico)
+
+Figuras isométricas interativas: Hairline, de Lucas Markes (licença MIT), https://github.com/lucasmarkes/hairline

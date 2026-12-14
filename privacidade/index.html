@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de privacidade | MPMC ARTS</title>
@@ -10,10 +10,8 @@
 <link rel="canonical" href="https://mpmcarts.com.br/privacidade/">
 <meta name="theme-color" content="#040208">
 <link rel="icon" href="../img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
+<link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Montserrat;src:url("/fonts/montserrat-latin.woff2") format("woff2");font-weight:400 900;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Montserrat,system-ui,sans-serif;background:#040208;color:#f4f3f8;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:#cdb6ff}
@@ -52,7 +50,7 @@ footer{border-top:1px solid rgba(196,196,206,.13);padding:30px 0;color:#9a93ad;f
 <p>Não vendemos nem compartilhamos seus dados para fins de marketing. As conversas acontecem no WhatsApp, que tem a própria política de privacidade. O site é hospedado no GitHub Pages e usa fontes do Google Fonts. Esses serviços podem registrar dados técnicos de acesso, como endereço IP e navegador, para funcionar e se proteger.</p>
 
 <h2>Cookies</h2>
-<p>O site não usa cookies próprios de rastreamento ou publicidade.</p>
+<p>O site não usa cookies próprios de rastreamento ou publicidade. Para saber quantas pessoas visitam o site e quais botões são mais usados, usamos o Cloudflare Web Analytics, que conta visitas de forma agregada, sem cookies e sem identificar você.</p>
 
 <h2>Por quanto tempo guardamos</h2>
 <p>As conversas ficam no WhatsApp pelo tempo necessário para o atendimento e para cumprir obrigações legais. Você pode pedir a exclusão a qualquer momento.</p>
