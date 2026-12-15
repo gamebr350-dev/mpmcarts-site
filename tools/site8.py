@@ -32,9 +32,19 @@ def cta(key, label, place, cls='btn'):
     return f'<a class="{cls}" href="/contato/?servico={key}" data-track="cta" data-service="{key}" data-place="{place}">{e(label)}</a>'
 
 
+def ver(path):
+    """Acrescenta ?v=<hash do conteúdo> para o navegador baixar a versão nova quando o arquivo muda."""
+    import hashlib
+    full = os.path.join(ROOT, path.lstrip('/'))
+    try:
+        return path + '?v=' + hashlib.sha1(open(full, 'rb').read()).hexdigest()[:8]
+    except OSError:
+        return path
+
+
 def head(title, desc, path, ld, css=(), preload=None, robots='index,follow'):
     pre = f'<link rel="preload" href="{preload}" as="image" fetchpriority="high">\n' if preload else ''
-    links = ''.join(f'<link rel="stylesheet" href="{c}">\n' for c in ('/css/v7.css', '/css/v8.css') + tuple(css))
+    links = ''.join(f'<link rel="stylesheet" href="{ver(c)}">\n' for c in ('/css/v7.css', '/css/v8.css') + tuple(css))
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -60,8 +70,8 @@ def head(title, desc, path, ld, css=(), preload=None, robots='index,follow'):
 <link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/logo.png">
 <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-{pre}{links}<script src="/js/v7.js" defer></script>
-<script src="/js/v8.js" defer></script>
+{pre}{links}<script src="{ver('/js/v7.js')}" defer></script>
+<script src="{ver('/js/v8.js')}" defer></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -104,7 +114,7 @@ def footer():
     <div class="foot__cols">
       <div><h2>Serviços</h2><ul>{serv}</ul></div>
       <div><h2>Estúdio</h2><ul><li><a href="/portfolio/">Portfólio</a></li><li><a href="/sobre/">Sobre a MPMC</a></li><li><a href="/contato/">Pedir orçamento</a></li></ul></div>
-      <div><h2>Contato</h2><ul><li><a href="{wa('Olá, vim pelo site da MPMC ARTS.')}" target="_blank" rel="noopener" data-track="whatsapp" data-place="rodape">WhatsApp (35) 9 9868-5089</a></li><li><a href="https://www.instagram.com/mpmc.arts/" target="_blank" rel="noopener">Instagram @mpmc.arts</a></li><li>Passos, MG</li></ul></div>
+      <div><h2>Contato</h2><ul><li><a href="{wa('Olá, vim pelo site da MPMC ARTS.')}" target="_blank" rel="noopener" data-track="whatsapp" data-place="rodape">WhatsApp <span class="nw">(35) 9 9868-5089</span></a></li><li><a href="https://www.instagram.com/mpmc.arts/" target="_blank" rel="noopener">Instagram <span class="nw">@mpmc.arts</span></a></li><li><span>Passos, MG</span></li></ul></div>
       <div><h2>Informações</h2><ul><li><a href="/privacidade/">Privacidade</a></li><li><a href="/portfolio/#creditos">Créditos de imagens</a></li></ul></div>
     </div>
     <div class="foot__base"><span>© 2026 MPMC ARTS. Passos, MG.</span><span>Projetos marcados como conceituais usam marcas fictícias criadas pelo estúdio.</span></div>

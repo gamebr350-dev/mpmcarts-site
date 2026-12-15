@@ -379,3 +379,19 @@
 .svc .p3dwrap--wa { justify-self: center; }
 @media (max-width: 600px) { .wa { font-size: 10px; } .wa__m small { font-size: 8px; } .wa__who b { font-size: 11.5px; } }
 @media (prefers-reduced-motion: reduce) { .wa__typing i, .wa.is-anim .wa__m.is-on { animation: none; } }
+/* rodapé: colunas alinhadas e 2 colunas no celular */
+.foot__cols ul { list-style: none; margin: 0; padding: 0; }
+.foot__cols li span { color: var(--color-ink-2); }
+.foot__mast { align-items: flex-start; }
+.foot__mast b { line-height: 1.1; margin-bottom: 4px; }
+@media (max-width: 600px) {
+  .foot { padding: 56px 0 32px; }
+  .foot__mast { flex-direction: column; gap: 12px; margin-bottom: 36px; }
+  .foot__mast img { width: 52px; height: auto; }
+  .foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; padding-bottom: 32px; }
+  .foot__cols h2 { margin-bottom: 10px; }
+  .foot__base { flex-direction: column; gap: 8px; }
+}
+@media (max-width: 340px) { .foot__cols { grid-template-columns: minmax(0, 1fr); } }
+.foot .nw { white-space: nowrap; color: inherit; }
+@media (max-width: 600px) { .foot__base { padding-bottom: 72px; } }
