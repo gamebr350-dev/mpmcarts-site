@@ -134,10 +134,10 @@
       var p = $('[data-p3d]', w), ph = $('.phone', w), go = $$('[data-p3d-go]', w);
       var ry = -18, rx = -4;
       function apply() { p.style.setProperty('--ry', ry + 'deg'); p.style.setProperty('--rx', rx + 'deg'); }
-      function screen(n) { ph.dataset.current = n; press(go, $('[data-p3d-go="' + n + '"]', w)); if (Math.abs(((ry % 360) + 540) % 360 - 180) < 90) { ry = 0; apply(); } }
+      function screen(n) { if (!ph) return; ph.dataset.current = n; press(go, $('[data-p3d-go="' + n + '"]', w)); if (Math.abs(((ry % 360) + 540) % 360 - 180) < 90) { ry = 0; apply(); } }
       go.forEach(function (b) { b.addEventListener('click', function () { screen(b.dataset.p3dGo); track('smartphone_tela', { tela: b.dataset.p3dGo }); }); });
       $$('[data-p3d-turn]', w).forEach(function (b) { b.addEventListener('click', function () { ry += 45 * +b.dataset.p3dTurn; apply(); }); });
-      ph.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) press(go, $('[data-p3d-go="' + g.dataset.go + '"]', w)); });
+      if (ph) ph.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) press(go, $('[data-p3d-go="' + g.dataset.go + '"]', w)); });
       if (no3d) { ry = 0; rx = 0; apply(); return; }
       apply();
       var sx = 0, sy = 0, bx = 0, by = 0, drag = false, moved = false, id = null;
@@ -154,6 +154,21 @@
       function end(e) { if (e.pointerId !== id) return; id = null; if (drag) { drag = false; p.classList.remove('is-dragging'); track('smartphone_girar', {}); } }
       p.addEventListener('pointerup', end); p.addEventListener('pointercancel', end);
       p.addEventListener('click', function (e) { if (moved) { moved = false; e.preventDefault(); e.stopPropagation(); } }, true);
+    });
+
+
+    /* ---------- WhatsApp no smartphone 3D: mensagens chegam uma a uma ---------- */
+    $$('[data-wa]').forEach(function (wa) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      var msgs = $$('.wa__m:not(.wa__typing)', wa), typing = $('.wa__typing', wa), log = $('.wa__log', wa), i = 0, t = 0;
+      wa.classList.add('is-anim');
+      function step() {
+        if (i >= msgs.length) { t = setTimeout(function () { msgs.forEach(function (m) { m.classList.toggle('is-on', false); }); i = 0; step(); }, 6000); return; }
+        var m = msgs[i], bot = m.classList.contains('wa__m--in');
+        if (bot) { typing.classList.add('is-on'); log.appendChild(typing); }
+        t = setTimeout(function () { typing.classList.toggle('is-on', false); m.classList.add('is-on'); i++; t = setTimeout(step, 900); }, bot ? 1300 : 500);
+      }
+      new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { if (!t) step(); } else { clearTimeout(t); t = 0; } }); }, { threshold: 0.35 }).observe(wa);
     });
 
     /* ---------- Chat de demonstração (respostas prontas, nada sai do site) ---------- */

@@ -233,6 +233,38 @@ def phone3d_html(app=None, label='Smartphone 3D com o aplicativo conceitual'):
     </figure>'''
 
 
+WA_CHAT = [  # conversa fictícia: cliente (out, verde) e agente de IA da Raiz Açaí (in)
+    ('out', 'Oi! Vocês entregam no Centro?', '19:02'),
+    ('in', 'Oi! Entregamos sim, em até 40 minutos. Quer ver o cardápio?', '19:02'),
+    ('out', 'Quero um açaí de 500 ml com banana e granola', '19:03'),
+    ('in', 'Anotado: açaí 500 ml com banana e granola, R$ 19,90. Entrega ou retirada?', '19:03'),
+    ('out', 'Entrega, por favor', '19:04'),
+    ('in', 'Pedido confirmado! Chega em cerca de 35 minutos. Pix ou pagamento na entrega?', '19:04'),
+]
+
+
+def waphone_html():
+    tick = '<i aria-hidden="true">✓✓</i>'
+    msgs = ''.join(f'<p class="wa__m wa__m--{w}"><span>{e(t)}</span><small>{h}{tick if w == "out" else ""}</small></p>' for w, t, h in WA_CHAT)
+    return f'''<figure class="p3dwrap p3dwrap--wa" data-p3dwrap>
+      <div class="p3d" data-p3d role="img" aria-label="Smartphone 3D com uma conversa fictícia no WhatsApp: um cliente pede açaí e o agente de IA da Raiz Açaí, marca fictícia, responde e confirma o pedido">
+        <div class="p3d__body" data-p3d-body>
+          <div class="p3d__face p3d__front"><div class="wa" data-wa aria-hidden="true">
+            <div class="wa__status"><b>19:04</b><span class="wa__sig"><i></i><i></i><i></i></span></div>
+            <div class="wa__top"><span class="wa__back">‹</span><span class="wa__av">RA</span><div class="wa__who"><b>Raiz Açaí</b><small>online</small></div><span class="wa__ico">⋮</span></div>
+            <div class="wa__log"><p class="wa__day">HOJE</p>{msgs}<p class="wa__m wa__m--in wa__typing"><span><i></i><i></i><i></i></span></p></div>
+            <div class="wa__bar"><span class="wa__in">Mensagem</span><span class="wa__mic"></span></div>
+          </div></div>
+          <div class="p3d__face p3d__back" aria-hidden="true"><span class="p3d__cam"><i></i><i></i><i></i></span><span class="p3d__logo">MPMC ARTS</span></div>
+          <span class="p3d__side p3d__side--l" aria-hidden="true"></span><span class="p3d__side p3d__side--r" aria-hidden="true"></span>
+          <span class="p3d__side p3d__side--t" aria-hidden="true"></span><span class="p3d__side p3d__side--b" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="p3d__ctrl"><div class="p3d__turn"><button type="button" class="btn btn--ghost btn--sm" data-p3d-turn="-1" aria-label="Girar para a esquerda">↺</button><button type="button" class="btn btn--ghost btn--sm" data-p3d-turn="1" aria-label="Girar para a direita">↻</button></div></div>
+      <figcaption>Conversa fictícia de demonstração com a Raiz Açaí, marca fictícia. <span class="hint-mouse">Arraste para girar.</span><span class="hint-touch">Arraste para o lado para girar.</span></figcaption>
+    </figure>'''
+
+
 BOT_NAME = 'Navalha Norte'
 
 
@@ -291,8 +323,7 @@ def home(works_all):
     for n, name, href, key, title, text, items, lab, mini in rows:
         lis = ''.join(f'<li>{e(x)}</li>' for x in items)
         if mini == 'mini-chat':
-            media = ('<div class="mini mini--chat" data-tilt aria-hidden="true"><p class="msg msg--in">Vocês abrem amanhã?</p><p class="msg msg--out">Abrimos às 9h. Quer que eu reserve um horário?</p>'
-                     '<p class="msg msg--in">Quero, às 10h</p><p class="msg msg--out">Pronto! Reservado para 10h. Te mando um lembrete.</p></div>')
+            media = waphone_html()
         elif mini == 'mini-laptop':
             media = '<div class="mini mini--laptop" data-tilt aria-hidden="true"><div class="laptop__lid"><div class="laptop__screen"><img src="/img/v8/lay-brasa.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></div></div><div class="laptop__base"></div></div>'
         else:
