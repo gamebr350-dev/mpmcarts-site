@@ -309,7 +309,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .foot__mast b { display: block; font-size: 1.6rem; letter-spacing: -0.03em; }
 .foot__mast span { color: var(--color-muted); }
 .foot__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding-bottom: 44px; border-bottom: 1px solid var(--color-rule); }
-.foot__cols h4 { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0; color: var(--color-muted); margin-bottom: 14px; }
+.foot__cols h2, .foot__cols h4 { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0; color: var(--color-muted); margin-bottom: 14px; }
 .foot__cols li { margin-bottom: 8px; font-size: var(--text-sm); }
 .foot__cols a { text-decoration: none; color: var(--color-ink-2); }
 .foot__cols a:hover { color: var(--color-ink); }

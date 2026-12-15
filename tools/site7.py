@@ -280,7 +280,7 @@ def dialog():
     <div class="pdlg__txt"><button type="button" class="pdlg__close" data-close aria-label="Fechar">×</button>
       <span class="label" data-badge></span><h3 id="pdlg-t" data-name></h3><p class="small" data-cat></p>
       <dl><dt>O problema</dt><dd data-prob></dd><dt>A solução</dt><dd data-sol></dd></dl>
-      <div class="pdlg__acts"><a class="btn" data-link hidden></a><a class="btn btn--ghost" href="/#orcamento" data-close-go>Quero um projeto assim</a></div>
+      <div class="pdlg__acts"><a class="btn" href="/portfolio/" data-link hidden></a><a class="btn btn--ghost" href="/#orcamento" data-close-go>Quero um projeto assim</a></div>
     </div>
   </div>
 </dialog>'''
@@ -592,6 +592,7 @@ def portfolio(extra_works=()):
 
 
 if __name__ == '__main__':
+    sys.exit('O site agora é gerado por tools/site8.py (v8). Este arquivo só fornece dados e componentes.')
     extra = []
     meta = os.path.join(ROOT, 'img', 'pf', 'extra.json')
     if os.path.exists(meta):

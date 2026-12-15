@@ -15,7 +15,7 @@
 .app .pad { padding: 4px 22px 0; flex: 1; overflow: hidden; }
 .app button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .app .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.app h4, .app h5 { margin: 0; letter-spacing: 0; max-width: none; }
+.app .h4, .app .h5 { font-family: var(--font-display); font-weight: 800; line-height: 1.04; color: inherit; font-size: inherit; margin: 0; letter-spacing: 0; max-width: none; }
 .app p { margin: 0; max-width: none; }
 .app ul, .app ol { list-style: none; margin: 0; padding: 0; }
 .app .st { height: 54px; padding: 18px 30px 0; display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; position: relative; z-index: 3; flex: none; }
@@ -43,8 +43,8 @@
 .app-navalha .nv-logo svg { width: 42px; height: 42px; }
 .app-navalha .nv-logo b { font-family: "Bodoni Moda", serif; font-weight: 700; font-size: 22px; color: var(--a-ink); }
 .app-navalha .nv-logo span { font-family: "Oswald"; text-transform: uppercase; letter-spacing: .3em; font-size: 11px; margin-left: -4px; align-self: flex-end; padding-bottom: 5px; }
-.app-navalha h4 { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 50px; line-height: 1; }
-.app-navalha h4 em { color: var(--a-acc); }
+.app-navalha p.h4.h4 { margin: 0; color: inherit; font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 50px; line-height: 1; }
+.app-navalha p.h4.h4 em { color: var(--a-acc); }
 .app-navalha .nv-in p { color: #b7ae9f; margin: 16px 0 28px; font-size: 16px; }
 .app-navalha .nv-btn { display: block; width: 100%; padding: 17px; border-radius: 6px; background: var(--a-acc); color: #0e0d0c; font-family: "Oswald"; font-size: 17px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
 .app-navalha .nv-ghost { display: block; width: 100%; padding: 15px; margin-top: 10px; color: var(--a-ink); font-weight: 600; }
@@ -60,7 +60,7 @@
 .app-navalha .nv-next-a button { font-weight: 700; color: var(--a-acc); }
 .app-navalha .nv-next-a span { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--a-mute); }
 .app-navalha .nv-next-a .i { width: 16px; height: 16px; }
-.app-navalha h5 { font-family: "Oswald"; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; color: var(--a-mute); margin: 24px 0 10px; }
+.app-navalha p.h5.h5 { font-family: "Oswald"; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; color: var(--a-mute); margin: 24px 0 10px; }
 .app-navalha .nv-svc li { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--a-line); }
 .app-navalha .nv-svc b { display: block; font-size: 17px; }
 .app-navalha .nv-svc small { color: var(--a-mute); }
@@ -90,8 +90,8 @@
 .app-brasa .br-in { position: relative; margin-top: auto; padding: 0 28px 50px; }
 .app-brasa .br-logo { display: flex; gap: 10px; align-items: center; font-family: "Anton"; font-size: 22px; letter-spacing: .04em; color: var(--a-ink); margin-bottom: 22px; }
 .app-brasa .br-logo svg { width: 30px; height: 30px; color: var(--a-acc); }
-.app-brasa h4 { font-family: "Anton"; font-weight: 400; font-size: 66px; line-height: .92; text-transform: uppercase; }
-.app-brasa h4 span { color: var(--a-acc); }
+.app-brasa p.h4.h4 { margin: 0; color: inherit; font-family: "Anton"; font-weight: 400; font-size: 66px; line-height: .92; text-transform: uppercase; }
+.app-brasa p.h4.h4 span { color: var(--a-acc); }
 .app-brasa .br-in p { color: #c9b8a6; margin: 14px 0 26px; font-size: 16px; }
 .app-brasa .br-btn { display: block; width: 100%; padding: 18px; border-radius: 14px; background: var(--a-acc); color: #15110e; font-weight: 800; font-size: 17px; }
 .app-brasa .br-top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 14px; font-size: 14px; color: var(--a-mute); }
@@ -147,7 +147,7 @@
 .app-vertice .vt-logo { font-family: "Syne"; font-weight: 800; font-size: 22px; letter-spacing: .04em; }
 .app-vertice .vt-logo span { color: var(--a-hi); }
 .app-vertice .s1 .vt-logo { position: absolute; top: -480px; left: 26px; }
-.app-vertice h4 { font-family: "Syne"; font-weight: 800; font-size: 50px; line-height: .9; letter-spacing: -.04em; }
+.app-vertice p.h4.h4 { margin: 0; color: inherit; font-family: "Syne"; font-weight: 800; font-size: 50px; line-height: .9; letter-spacing: -.04em; }
 .app-vertice .vt-in p { margin: 14px 0 24px; color: #e3dccd; font-size: 16px; }
 .app-vertice .vt-btn { display: block; width: 100%; padding: 18px; border-radius: 40px; background: var(--a-hi); color: #1b1a17; font-weight: 800; font-size: 17px; }
 .app-vertice .vt-ghost { display: block; width: 100%; padding: 16px; margin-top: 8px; font-weight: 700; color: #fbf6ea; border-radius: 40px; box-shadow: inset 0 0 0 1.5px rgba(251, 246, 234, .5); }
@@ -174,9 +174,9 @@
 .app-vertice .vt-pimg .vt-fav { top: 60px; right: 20px; width: 42px; height: 42px; }
 .app-vertice .vt-det { padding-top: 18px; }
 .app-vertice .vt-det > small { font-weight: 700; color: var(--a-mute); }
-.app-vertice .vt-det h4 { font-size: 26px; line-height: 1.05; margin: 4px 0 8px; letter-spacing: -.03em; }
+.app-vertice .vt-det p.h4.h4 { font-size: 26px; line-height: 1.05; margin: 4px 0 8px; letter-spacing: -.03em; }
 .app-vertice .vt-price { display: flex; gap: 10px; align-items: baseline; } .app-vertice .vt-price b { font-size: 22px; } .app-vertice .vt-price s { color: var(--a-mute); }
-.app-vertice h5 { font-size: 13px; font-weight: 700; color: var(--a-mute); margin: 14px 0 8px; }
+.app-vertice p.h5.h5 { font-size: 13px; font-weight: 700; color: var(--a-mute); margin: 14px 0 8px; }
 .app-vertice .vt-sizes { display: flex; gap: 8px; }
 .app-vertice .vt-sizes span { width: 48px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--a-line); }
 .app-vertice .vt-sizes .on { background: var(--a-ink); color: #fbf6ea; box-shadow: none; }
