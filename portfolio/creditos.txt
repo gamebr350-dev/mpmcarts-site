@@ -2,7 +2,7 @@ Créditos de imagens: portfólio conceitual da MPMC ARTS (dezembro de 2026)
 
 Logos, layouts, cartazes, telas de aplicativos, identidade Nômade Café & Torra, site Odonto Clara
 e as marcas Brasa 77, Navalha Norte, Vértice, Nômade, Odonto Clara e KORA Skin: criação da MPMC ARTS.
-Todas essas marcas são fictícias.
+Raiz Açaí também é criação da MPMC ARTS. Todas essas marcas são fictícias.
 
 Fotografias usadas dentro das peças conceituais: Unsplash, sob a Licença Unsplash
 (https://unsplash.com/license). Arquivos de origem:
@@ -16,5 +16,8 @@ Fotografias usadas dentro das peças conceituais: Unsplash, sob a Licença Unspl
 - https://images.unsplash.com/photo-1490481651871-ab68de25d43d (arara de roupas)
 - https://images.unsplash.com/photo-1447933601403-0c6688de566e (grãos de café)
 - https://images.unsplash.com/photo-1629909613654-28e377c37b09 (consultório odontológico)
+- https://images.unsplash.com/photo-1771371000586-33abd2ce9e23 (açaí na tigela, Jakub Pabis): peças da Raiz Açaí
+- https://images.unsplash.com/photo-1550547660-d9450f859349 (hambúrgueres com refrigerante): cardápio Brasa 77
+- https://images.unsplash.com/photo-1509042239860-f550ce710b93 (cafés com latte art): exemplo de tratamento de imagem
 
 Figuras isométricas interativas: Hairline, de Lucas Markes (licença MIT), https://github.com/lucasmarkes/hairline

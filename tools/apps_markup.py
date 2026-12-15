@@ -43,7 +43,7 @@ def navalha(img):
 <div class="nv-hero"><img src="{img}/app-barber-shop.webp" alt="" loading="lazy"></div>
 <div class="nv-in">
  <div class="nv-logo"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 40 L40 14 L46 20 L20 46 Z" fill="#ece5d8"/><path d="M40 14 L46 20 L50 12 Z" fill="currentColor"/></svg><b>Navalha Norte</b><span>barbearia</span></div>
- <h4>Seu horário,<br><em>sem fila.</em></h4>
+ <p class="h4">Seu horário,<br><em>sem fila.</em></p>
  <p>Escolha o barbeiro e o horário em menos de um minuto.</p>
  <button type="button" class="nv-btn" data-go="3" tabindex="-1">Agendar agora</button>
  <button type="button" class="nv-ghost" data-go="2" tabindex="-1">Já tenho conta</button>
@@ -51,7 +51,7 @@ def navalha(img):
     s2 = f'''<div class="scr s2" data-screen="2">{status()}
 <div class="pad"><div class="nv-top"><div><small>Boa tarde,</small><b>Rafael</b></div><span class="av">RM</span></div>
 <div class="nv-next"><small>Próximo horário</small><b>Sáb, 21 · 15h30</b><span>Corte + barba com Diego</span><div class="nv-next-a"><button type="button" data-go="3" tabindex="-1">Remarcar</button><span>{ic('bell')} Lembrete 1h antes</span></div></div>
-<h5>Serviços</h5>
+<p class="h5">Serviços</p>
 <ul class="nv-svc">
  <li><span><b>Corte</b><small>40 min</small></span><em>R$ 45</em></li>
  <li><span><b>Corte + barba</b><small>60 min</small></span><em>R$ 70</em></li>
@@ -65,10 +65,10 @@ def navalha(img):
     dg = ''.join(f'<span class="{"on" if d == "21" else ""}"><small>{w}</small><b>{d}</b></span>' for w, d in days)
     s3 = f'''<div class="scr s3" data-screen="3">{status()}
 <div class="pad"><div class="nv-bar"><button type="button" data-go="2" tabindex="-1" aria-label="Voltar">{ic('back')}</button><b>Agendar</b><span></span></div>
-<h5>Barbeiro</h5>
+<p class="h5">Barbeiro</p>
 <div class="nv-barb"><span class="on"><i>DG</i>Diego</span><span><i>LS</i>Lucas</span><span><i>TH</i>Thiago</span></div>
-<h5>Dia</h5><div class="nv-days">{dg}</div>
-<h5>Horário</h5><div class="nv-times">{tg}</div>
+<p class="h5">Dia</p><div class="nv-days">{dg}</div>
+<p class="h5">Horário</p><div class="nv-times">{tg}</div>
 <label class="nv-rem"><span>{ic('bell')} Lembrar 1h antes</span><i class="sw on"></i></label>
 <button type="button" class="nv-btn" data-go="2" tabindex="-1">Confirmar sáb, 15h30</button>
 </div>{tabbar('nv', 1, tabs)}</div>'''
@@ -80,7 +80,7 @@ def brasa(img):
     s1 = f'''<div class="scr s1" data-screen="1">{status()}
 <div class="br-hero"><img src="{img}/app-burger-dark.webp" alt="" loading="lazy"></div>
 <div class="br-in"><div class="br-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c3 8 12 11 12 22a12 12 0 0 1-24 0c0-6 3-9 6-12 0 5 2 7 4 8-1-7 0-12 2-18z" fill="currentColor"/></svg>BRASA 77</div>
-<h4>Peça em<br><span>3 toques.</span></h4>
+<p class="h4">Peça em<br><span>3 toques.</span></p>
 <p>Cardápio, pedido e fidelidade num lugar só.</p>
 <button type="button" class="br-btn" data-go="2" tabindex="-1">Ver cardápio</button></div></div>'''
     items = [('app-burger-wood.webp', 'Smash duplo', 'Dois blends de 90 g, cheddar', 'R$ 32,90'),
@@ -111,7 +111,7 @@ def vertice(img):
     s1 = f'''<div class="scr s1" data-screen="1">{status()}
 <div class="vt-hero"><img src="{img}/app-fashion-yellow.webp" alt="" loading="lazy"></div>
 <div class="vt-in"><div class="vt-logo">VÉRTICE<span>.</span></div>
-<h4>Coleção<br>Sol 27</h4>
+<p class="h4">Coleção<br>Sol 27</p>
 <p>Crie sua conta e ganhe 20% na primeira compra pelo app.</p>
 <button type="button" class="vt-btn" data-go="2" tabindex="-1">Criar conta</button>
 <button type="button" class="vt-ghost" data-go="2" tabindex="-1">Entrar</button></div></div>'''
@@ -129,10 +129,10 @@ def vertice(img):
     sizes = ''.join(f'<span class="{"on" if s == "M" else ""}">{s}</span>' for s in ['P', 'M', 'G', 'GG'])
     s3 = f'''<div class="scr s3" data-screen="3">{status()}
 <div class="vt-pimg"><img src="{img}/app-fashion-yellow.webp" alt="" loading="lazy"><button type="button" data-go="2" tabindex="-1" aria-label="Voltar">{ic('back')}</button><button type="button" class="vt-fav on" tabindex="-1" aria-label="Favoritado">{ic('heart')}</button></div>
-<div class="pad vt-det"><small>Coleção Sol 27</small><h4>Conjunto moletom Sol</h4>
+<div class="pad vt-det"><small>Coleção Sol 27</small><p class="h4">Conjunto moletom Sol</p>
 <div class="vt-price"><b>R$ 289,90</b><s>R$ 329,90</s></div>
-<h5>Tamanho</h5><div class="vt-sizes">{sizes}</div>
-<h5>Cor</h5><div class="vt-colors"><i class="c1 on"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+<p class="h5">Tamanho</p><div class="vt-sizes">{sizes}</div>
+<p class="h5">Cor</p><div class="vt-colors"><i class="c1 on"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
 <button type="button" class="vt-btn" data-go="2" tabindex="-1">Adicionar à sacola</button></div>
 </div>'''
     return s1 + s2 + s3

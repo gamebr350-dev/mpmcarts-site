@@ -5,16 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfólio | MPMC ARTS: identidade visual, artes, sites e aplicativos</title>
-<meta name="description" content="Projetos da MPMC ARTS: identidade visual, artes publicitárias, sites, aplicativos mobile, 3D e motion. Conceitos com marcas fictícias e peças reais do estúdio.">
+<title>Portfólio | MPMC ARTS: artes, identidade, sites, apps, IA, motion e 3D</title>
+<meta name="description" content="Projetos da MPMC ARTS em artes, identidade visual, sites, aplicativos, agentes de IA, motion e 3D. Demonstrações identificadas com marcas fictícias.">
 <link rel="canonical" href="https://mpmcarts.com.br/portfolio/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="MPMC ARTS">
 <meta property="og:url" content="https://mpmcarts.com.br/portfolio/">
-<meta property="og:title" content="Portfólio | MPMC ARTS: identidade visual, artes, sites e aplicativos">
-<meta property="og:description" content="Projetos da MPMC ARTS: identidade visual, artes publicitárias, sites, aplicativos mobile, 3D e motion. Conceitos com marcas fictícias e peças reais do estúdio.">
+<meta property="og:title" content="Portfólio | MPMC ARTS: artes, identidade, sites, apps, IA, motion e 3D">
+<meta property="og:description" content="Projetos da MPMC ARTS em artes, identidade visual, sites, aplicativos, agentes de IA, motion e 3D. Demonstrações identificadas com marcas fictícias.">
 <meta property="og:image" content="https://mpmcarts.com.br/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,33 +24,46 @@
 <link rel="apple-touch-icon" href="/img/logo.png">
 <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/v7.css">
+<link rel="stylesheet" href="/css/v8.css">
 <link rel="stylesheet" href="/css/apps.css">
 <script src="/js/v7.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Portfólio MPMC ARTS", "url": "https://mpmcarts.com.br/portfolio/", "isPartOf": {"@id": "https://mpmcarts.com.br/#site"}}</script>
+<script src="/js/v8.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Portfólio MPMC ARTS", "url": "https://mpmcarts.com.br/portfolio/", "isPartOf": {"@id": "https://mpmcarts.com.br/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://mpmcarts.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Portfólio", "item": "https://mpmcarts.com.br/portfolio/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="nav" data-nav>
+<header class="nav nav8" data-nav8>
   <div class="container nav__in">
     <a class="brand" href="/" aria-label="MPMC ARTS, página inicial"><img src="/img/logo.png" alt="" width="40" height="35"><span>MPMC ARTS</span></a>
-    <nav aria-label="Principal"><ul class="nav__links" id="menu"><li><a href="/#servicos">Serviços</a></li><li><a href="/aplicativos/">Aplicativos</a></li><li><a href="/portfolio/" aria-current="page">Portfólio</a></li><li><a href="/#precos">Preços</a></li><li><a href="/#duvidas">Dúvidas</a></li></ul></nav>
-    <button class="btn btn--ghost btn--sm nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
-    <a class="btn btn--sm" href="/#orcamento" data-track="cta" data-place="nav">Pedir orçamento</a>
+    <nav class="nav8__desk" aria-label="Principal"><ul class="nav8__main"><li><a href="/artes-e-posts/">Artes e Posts</a></li><li><a href="/agente-ia/">Agentes de IA</a></li><li><a href="/sites/">Criação de Sites</a></li><li><a href="/aplicativos/">Aplicativos</a></li><li><a href="/portfolio/" aria-current="page">Portfólio</a></li>
+      <li class="nav8__more"><button type="button" aria-expanded="false" aria-controls="mais-menu" data-more>Mais<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><ul id="mais-menu" class="nav8__drop" hidden><li><a href="/servicos/">Mais Serviços</a></li><li><a href="/sobre/">Sobre</a></li><li><a href="/contato/">Contato</a></li></ul></li></ul></nav>
+    <a class="btn btn--sm nav8__cta" href="/contato/" data-track="cta" data-place="nav">Pedir orçamento</a>
+    <button class="nav8__burger" type="button" aria-expanded="false" aria-controls="mmenu" data-mmenu><span></span><span class="sr">Abrir menu</span></button>
+  </div>
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Menu do celular"><p class="mmenu__h">Serviços</p><ul class="mmenu__main"><li><a href="/artes-e-posts/"><b>Artes e Posts</b><span>Posts, stories e campanhas</span></a></li><li><a href="/agente-ia/"><b>Agentes de IA</b><span>Atendimento automático no WhatsApp</span></a></li><li><a href="/sites/"><b>Criação de Sites</b><span>Sites, landing pages e cardápios</span></a></li><li><a href="/aplicativos/"><b>Aplicativos</b><span>Apps para pedidos e agendamentos</span></a></li></ul><ul class="mmenu__more"><li><a href="/portfolio/" aria-current="page">Portfólio</a></li><li><a href="/servicos/">Mais Serviços</a></li><li><a href="/sobre/">Sobre</a></li><li><a href="/contato/">Contato</a></li></ul></nav>
+    <a class="btn mmenu__wa" href="https://wa.me/5535998685089?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20MPMC%20ARTS." target="_blank" rel="noopener" data-track="whatsapp" data-place="menu">Falar no WhatsApp</a>
   </div>
 </header>
 <main id="conteudo">
-<section class="page-hero" aria-labelledby="pf-t"><div class="container">
+<section class="page-hero page-hero--short" aria-labelledby="pf-t"><div class="container">
   <p class="crumbs"><a href="/">Início</a> / Portfólio</p>
   <h1 id="pf-t">Portfólio.</h1>
-  <p class="lead">Projetos conceituais com marcas fictícias, criados para mostrar o que o estúdio faz em cada frente, e peças reais da MPMC. Nenhum resultado de cliente é inventado aqui.</p>
+  <p class="lead">Demonstrações com marcas fictícias, criadas pelo estúdio para mostrar cada serviço, e peças reais da própria MPMC. Cada projeto mostra o problema, a solução e o que dá para explorar.</p>
 </div></section>
-<section class="section" aria-label="Projetos"><div class="container">
-  <div class="filters" role="group" aria-label="Filtrar trabalhos"><button type="button" aria-pressed="true" data-filter="todos">Todos</button><button type="button" aria-pressed="false" data-filter="identidade">Identidade</button><button type="button" aria-pressed="false" data-filter="publicidade">Publicidade</button><button type="button" aria-pressed="false" data-filter="apps">Aplicativos</button><button type="button" aria-pressed="false" data-filter="sites">Sites</button><button type="button" aria-pressed="false" data-filter="3d">3D</button><button type="button" aria-pressed="false" data-filter="motion">Motion</button><button type="button" aria-pressed="false" data-filter="estudio">Peças reais</button></div>
-  <ul class="works" data-works><li class="work work--wide" data-cat="apps">
-          <button type="button" class="work__btn" data-work="apps" aria-haspopup="dialog">
-            <span class="work__img"><img src="/img/pf/app-navalha-800.webp" srcset="/img/pf/app-navalha-800.webp 800w, /img/pf/app-navalha.webp 1600w" sizes="(max-width: 960px) 100vw, 800px" alt="Telas do app Navalha Norte" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge">Projeto conceitual</span></span>
-            <span class="work__meta"><b>Três apps para negócios locais</b><span>Aplicativos</span></span>
-            <span class="work__line">Barbearia, lanchonete e loja, com telas navegáveis.</span>
+<section class="section section--tight" aria-label="Projetos"><div class="container">
+  <div class="filters" role="group" aria-label="Filtrar por categoria"><button type="button" aria-pressed="true" data-filter="todos">Todos</button><button type="button" aria-pressed="false" data-filter="publicidade">Artes e publicidade</button><button type="button" aria-pressed="false" data-filter="identidade">Identidade visual</button><button type="button" aria-pressed="false" data-filter="sites">Sites</button><button type="button" aria-pressed="false" data-filter="apps">Aplicativos</button><button type="button" aria-pressed="false" data-filter="ia">Agentes de IA</button><button type="button" aria-pressed="false" data-filter="motion">Vídeos e motion</button><button type="button" aria-pressed="false" data-filter="3d">Projetos 3D</button></div>
+  <ul class="works works--pf" data-works><li class="work work--half" data-cat="publicidade">
+          <button type="button" class="work__btn" data-work="artes" aria-haspopup="dialog">
+            <span class="work__img"><img src="/img/pf/poster-raiz-800.webp" srcset="/img/pf/poster-raiz-800.webp 800w, /img/pf/poster-raiz.webp 1600w" sizes="(max-width: 960px) 100vw, 800px" alt="Cartaz Raiz Açaí: cremoso de verdade" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge">Projeto conceitual</span></span>
+            <span class="work__meta"><b>Campanhas para quatro segmentos</b><span>Artes publicitárias</span></span>
+            <span class="work__line">Açaiteria, lanchonete, barbearia e loja, com o antes e depois.</span>
+          </button>
+        </li><li class="work" data-cat="publicidade">
+          <button type="button" class="work__btn" data-work="criativos" aria-haspopup="dialog">
+            <span class="work__img"><img src="/img/v8/criativos.webp" alt="Campanha Raiz Açaí em story, feed e banner" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge">Projeto conceitual</span></span>
+            <span class="work__meta"><b>Raiz Açaí em três formatos</b><span>Criativos para anúncios</span></span>
+            <span class="work__line">Story, feed e banner da mesma campanha.</span>
           </button>
         </li><li class="work" data-cat="identidade">
           <button type="button" class="work__btn" data-work="nomade" aria-haspopup="dialog">
@@ -58,11 +71,11 @@
             <span class="work__meta"><b>Nômade Café &amp; Torra</b><span>Identidade visual</span></span>
             <span class="work__line">Logo, paleta, tipografia e aplicações.</span>
           </button>
-        </li><li class="work work--half" data-cat="publicidade">
-          <button type="button" class="work__btn" data-work="artes" aria-haspopup="dialog">
-            <span class="work__img"><img src="/img/pf/artes-parede-800.webp" srcset="/img/pf/artes-parede-800.webp 800w, /img/pf/artes-parede.webp 1600w" sizes="(max-width: 960px) 100vw, 800px" alt="Os três cartazes lado a lado" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge">Projeto conceitual</span></span>
-            <span class="work__meta"><b>Campanhas para três segmentos</b><span>Artes publicitárias</span></span>
-            <span class="work__line">Hamburgueria, barbearia e loja de roupas.</span>
+        </li><li class="work" data-cat="identidade">
+          <button type="button" class="work__btn" data-work="mpmc" aria-haspopup="dialog">
+            <span class="work__img"><img src="/img/id-cover.webp" alt="Capa do manual de identidade da MPMC ARTS" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge work__badge--real">Peça real</span></span>
+            <span class="work__meta"><b>Identidade da MPMC ARTS</b><span>Identidade visual</span></span>
+            <span class="work__line">A marca do próprio estúdio.</span>
           </button>
         </li><li class="work work--half" data-cat="sites">
           <button type="button" class="work__btn" data-work="odonto" aria-haspopup="dialog">
@@ -70,11 +83,23 @@
             <span class="work__meta"><b>Odonto Clara</b><span>Site</span></span>
             <span class="work__line">Landing page com agendamento demonstrativo.</span>
           </button>
-        </li><li class="work" data-cat="estudio">
-          <button type="button" class="work__btn" data-work="mpmc" aria-haspopup="dialog">
-            <span class="work__img"><img src="/img/id-cover.webp" alt="Capa do manual de identidade da MPMC ARTS" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge work__badge--real">Peça real</span></span>
-            <span class="work__meta"><b>Identidade da MPMC ARTS</b><span>Identidade visual</span></span>
-            <span class="work__line">A marca do próprio estúdio.</span>
+        </li><li class="work" data-cat="sites">
+          <button type="button" class="work__btn" data-work="layouts" aria-haspopup="dialog">
+            <span class="work__img"><img src="/img/v8/lay-brasa.webp" alt="Cardápio digital da Brasa 77" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge">Projeto conceitual</span></span>
+            <span class="work__meta"><b>Cardápio e catálogo digitais</b><span>Sites</span></span>
+            <span class="work__line">Brasa 77 e Vértice, para trocar no notebook 3D.</span>
+          </button>
+        </li><li class="work work--wide" data-cat="apps">
+          <button type="button" class="work__btn" data-work="apps" aria-haspopup="dialog">
+            <span class="work__img"><img src="/img/pf/app-navalha-800.webp" srcset="/img/pf/app-navalha-800.webp 800w, /img/pf/app-navalha.webp 1600w" sizes="(max-width: 960px) 100vw, 800px" alt="Telas do app Navalha Norte" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge">Projeto conceitual</span></span>
+            <span class="work__meta"><b>Três apps para negócios locais</b><span>Aplicativos</span></span>
+            <span class="work__line">Barbearia, lanchonete e loja, com telas navegáveis.</span>
+          </button>
+        </li><li class="work" data-cat="ia">
+          <button type="button" class="work__btn" data-work="ia-demo" aria-haspopup="dialog">
+            <span class="work__img"><img src="/img/v8/ia-demo.webp" alt="Conversa de demonstração com a atendente virtual da barbearia fictícia Navalha Norte" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge">Projeto conceitual</span></span>
+            <span class="work__meta"><b>Atendente virtual Navalha Norte</b><span>Agentes de IA</span></span>
+            <span class="work__line">Conversa de demonstração para testar no site.</span>
           </button>
         </li><li class="work" data-cat="3d">
           <button type="button" class="work__btn" data-work="kora" aria-haspopup="dialog">
@@ -88,10 +113,19 @@
             <span class="work__meta"><b>Nômade: abertura animada</b><span>Motion graphics</span></span>
             <span class="work__line">Revelação da marca em 7 segundos, feita no After Effects.</span>
           </button>
+        </li><li class="work" data-cat="motion">
+          <button type="button" class="work__btn" data-work="raiz-motion" aria-haspopup="dialog">
+            <span class="work__img"><img src="/img/pf/poster-raiz-800.webp" srcset="/img/pf/poster-raiz-800.webp 800w, /img/pf/poster-raiz.webp 1600w" sizes="(max-width: 960px) 100vw, 800px" alt="Quadro final do anúncio animado da Raiz Açaí" width="1600" height="1000" loading="lazy" decoding="async"><span class="work__badge">Projeto conceitual</span></span>
+            <span class="work__meta"><b>Raiz Açaí: anúncio animado</b><span>Motion design</span></span>
+            <span class="work__line">Animação leve que roda direto na página.</span>
+          </button>
         </li></ul>
   <p class="sources" id="creditos">Fotografias usadas dentro das peças conceituais: Unsplash (licença Unsplash), lista completa em /portfolio/creditos.txt. Logos, layouts, telas e marcas fictícias: MPMC ARTS.</p>
 </div></section>
-<section class="section section--deep"><div class="container"><div class="reviews__empty"><div><h3>Quer um projeto assim para a sua empresa?</h3><p>Conte o que você precisa e receba um orçamento sem compromisso.</p></div><a class="btn" href="/#orcamento" data-track="cta" data-place="portfolio-fim">Pedir orçamento</a></div></div></section>
+<section class="section" aria-labelledby="end-portfolio-fim"><div class="container"><div class="endband">
+  <div><h2 id="end-portfolio-fim">Quer um projeto assim?</h2><p>Conte o que você precisa e receba um orçamento sem compromisso.</p></div>
+  <div class="endband__acts"><a class="btn" href="/contato/?servico=artes" data-track="cta" data-service="artes" data-place="portfolio-fim">Pedir orçamento</a><a class="link" href="https://wa.me/5535998685089?text=Ol%C3%A1%21%20Quero%20melhorar%20as%20artes%20e%20os%20posts%20da%20minha%20empresa." target="_blank" rel="noopener" data-track="whatsapp" data-service="artes" data-place="portfolio-fim-direto">Ou chame direto no WhatsApp</a></div>
+</div></div></section>
 </main>
 <dialog class="pdlg" id="pdlg" aria-labelledby="pdlg-t">
   <div class="pdlg__in">
@@ -99,19 +133,19 @@
     <div class="pdlg__txt"><button type="button" class="pdlg__close" data-close aria-label="Fechar">×</button>
       <span class="label" data-badge></span><h3 id="pdlg-t" data-name></h3><p class="small" data-cat></p>
       <dl><dt>O problema</dt><dd data-prob></dd><dt>A solução</dt><dd data-sol></dd></dl>
-      <div class="pdlg__acts"><a class="btn" data-link hidden></a><a class="btn btn--ghost" href="/#orcamento" data-close-go>Quero um projeto assim</a></div>
+      <div class="pdlg__acts"><a class="btn" href="/portfolio/" data-link hidden></a><a class="btn btn--ghost" href="/#orcamento" data-close-go>Quero um projeto assim</a></div>
     </div>
   </div>
 </dialog>
-<script type="application/json" id="works-data">{"apps": {"name": "Três apps para negócios locais", "cat": "Aplicativos", "badge": "Projeto conceitual", "prob": "Negócios que dependem de agendamento, pedido ou vitrine perdem clientes no vai e vem de mensagens.", "sol": "Três aplicativos com identidade própria e 3 telas cada: boas-vindas, tela principal e a função que resolve o problema (agendar, pedir, comprar).", "imgs": [{"src": "/img/pf/app-navalha.webp", "alt": "Telas do app Navalha Norte"}, {"src": "/img/pf/app-brasa.webp", "alt": "Telas do app Brasa 77"}, {"src": "/img/pf/app-vertice.webp", "alt": "Telas do app Vértice"}], "video": null, "link": ["/aplicativos/", "Testar os protótipos"]}, "nomade": {"name": "Nômade Café & Torra", "cat": "Identidade visual", "badge": "Projeto conceitual", "prob": "Uma torrefação pequena precisa parecer especial ao lado de marcas grandes na prateleira.", "sol": "Um símbolo que une o grão de café e a rota de viagem, paleta terrosa e tipografia serifada aplicados em embalagem, cartões e balcão.", "imgs": [{"src": "/img/pf/nomade-1.webp", "alt": "Capa da identidade Nômade Café & Torra"}, {"src": "/img/pf/nomade-2.webp", "alt": "Variações da marca, paleta e tipografia"}, {"src": "/img/pf/nomade-3.webp", "alt": "Aplicações em embalagem, cartões e balcão"}], "video": null, "link": null}, "artes": {"name": "Campanhas para três segmentos", "cat": "Artes publicitárias", "badge": "Projeto conceitual", "prob": "Post genérico não para o dedo de quem está rolando o feed.", "sol": "Uma direção de arte por segmento: título comercial forte, foto em destaque e chamada para a ação com a oferta clara.", "imgs": [{"src": "/img/pf/artes-parede.webp", "alt": "Os três cartazes lado a lado"}, {"src": "/img/pf/poster-brasa.webp", "alt": "Cartaz Brasa 77: smash duplo"}, {"src": "/img/pf/poster-navalha.webp", "alt": "Cartaz Navalha Norte: hora marcada"}, {"src": "/img/pf/poster-vertice.webp", "alt": "Cartaz Vértice: coleção Sol 27"}], "video": null, "link": null}, "odonto": {"name": "Odonto Clara", "cat": "Site", "badge": "Projeto conceitual", "prob": "Clínicas recebem a mesma pergunta o dia todo e perdem pacientes que querem marcar fora do horário.", "sol": "Uma página que explica os tratamentos, responde as dúvidas e leva para a escolha do horário em três passos.", "imgs": [{"src": "/img/pf/site-odonto.webp", "alt": "Landing page Odonto Clara no computador e no celular"}], "video": null, "link": ["/portfolio/odonto-clara/", "Abrir o site de demonstração"]}, "mpmc": {"name": "Identidade da MPMC ARTS", "cat": "Identidade visual", "badge": "Peça real", "prob": "O estúdio precisava de uma marca própria à altura do que entrega.", "sol": "Logo, manual de marca e aplicações em papelaria, celular e mídia exterior.", "imgs": [{"src": "/img/id-cover.webp", "alt": "Capa do manual de identidade da MPMC ARTS"}, {"src": "/img/id-applications.webp", "alt": "Aplicação da marca em papelaria"}, {"src": "/img/id-social.webp", "alt": "Aplicação no perfil de rede social"}], "video": null, "link": null}, "kora": {"name": "KORA Skin", "cat": "Publicidade 3D", "badge": "Projeto conceitual", "prob": "Marca pequena de cosméticos precisa de foto de produto com cara de marca grande, sem estúdio fotográfico.", "sol": "Modelagem e iluminação 3D no Blender: um packshot para anúncio e um giro de 5 segundos para Reels e stories.", "imgs": [{"src": "/img/pf/kora-1.webp", "alt": "Pote de sérum KORA em 3D sobre superfície refletiva roxa"}, {"src": "/img/pf/kora-2.webp", "alt": "Versão vertical do packshot KORA para feed"}], "video": {"src": "/img/pf/kora-giro.mp4", "poster": "/img/pf/kora-1-800.webp", "label": "Giro 3D do pote KORA"}, "link": null}, "nomade-motion": {"name": "Nômade: abertura animada", "cat": "Motion graphics", "badge": "Projeto conceitual", "prob": "Logo parado passa despercebido no início de um vídeo ou de um Reels.", "sol": "Animação curta em que o traço do grão de café se desenha e revela o nome e a assinatura da marca.", "imgs": [{"src": "/img/pf/nomade-motion.webp", "alt": "Quadro final da animação: logo Nômade Café & Torra"}], "video": {"src": "/img/pf/nomade-motion.mp4", "poster": "/img/pf/nomade-motion-800.webp", "label": "Animação de abertura da marca Nômade"}, "link": null}}</script>
+<script type="application/json" id="works-data">{"artes": {"name": "Campanhas para quatro segmentos", "cat": "Artes publicitárias", "badge": "Projeto conceitual", "prob": "Arte amadora esconde o produto e não diz o que o cliente deve fazer.", "sol": "Uma direção de arte por segmento: produto em destaque, título curto, preço legível e uma chamada clara.", "imgs": [{"src": "/img/pf/poster-raiz.webp", "alt": "Cartaz Raiz Açaí: cremoso de verdade"}, {"src": "/img/pf/artes-parede.webp", "alt": "Os três cartazes lado a lado"}, {"src": "/img/pf/poster-brasa.webp", "alt": "Cartaz Brasa 77: smash duplo"}, {"src": "/img/pf/poster-navalha.webp", "alt": "Cartaz Navalha Norte: hora marcada"}, {"src": "/img/pf/poster-vertice.webp", "alt": "Cartaz Vértice: coleção Sol 27"}], "video": null, "link": ["/artes-e-posts/#exemplos", "Ver o antes e depois"]}, "criativos": {"name": "Raiz Açaí em três formatos", "cat": "Criativos para anúncios", "badge": "Projeto conceitual", "prob": "Campanha que muda de cara em cada formato perde força.", "sol": "Uma única direção aplicada em story, feed e banner de anúncio, cada um no tamanho certo.", "imgs": [{"src": "/img/v8/criativos.webp", "alt": "Campanha Raiz Açaí em story, feed e banner"}], "video": null, "link": ["/servicos/#criativos", "Ver em Mais Serviços"]}, "nomade": {"name": "Nômade Café & Torra", "cat": "Identidade visual", "badge": "Projeto conceitual", "prob": "Uma torrefação pequena precisa parecer especial ao lado de marcas grandes na prateleira.", "sol": "Um símbolo que une o grão de café e a rota de viagem, paleta terrosa e tipografia serifada aplicados em embalagem, cartões e balcão.", "imgs": [{"src": "/img/pf/nomade-1.webp", "alt": "Capa da identidade Nômade Café & Torra"}, {"src": "/img/pf/nomade-2.webp", "alt": "Variações da marca, paleta e tipografia"}, {"src": "/img/pf/nomade-3.webp", "alt": "Aplicações em embalagem, cartões e balcão"}], "video": null, "link": null}, "mpmc": {"name": "Identidade da MPMC ARTS", "cat": "Identidade visual", "badge": "Peça real", "prob": "O estúdio precisava de uma marca própria à altura do que entrega.", "sol": "Logo, manual de marca e aplicações em papelaria, celular e mídia exterior.", "imgs": [{"src": "/img/id-cover.webp", "alt": "Capa do manual de identidade da MPMC ARTS"}, {"src": "/img/id-applications.webp", "alt": "Aplicação da marca em papelaria"}, {"src": "/img/id-social.webp", "alt": "Aplicação no perfil de rede social"}], "video": null, "link": null}, "odonto": {"name": "Odonto Clara", "cat": "Site", "badge": "Projeto conceitual", "prob": "Clínicas recebem a mesma pergunta o dia todo e perdem pacientes que querem marcar fora do horário.", "sol": "Uma página que explica os tratamentos, responde as dúvidas e leva para a escolha do horário em três passos.", "imgs": [{"src": "/img/pf/site-odonto.webp", "alt": "Landing page Odonto Clara no computador e no celular"}], "video": null, "link": ["/portfolio/odonto-clara/", "Abrir o site de demonstração"]}, "layouts": {"name": "Cardápio e catálogo digitais", "cat": "Sites", "badge": "Projeto conceitual", "prob": "Cardápio em foto de papel e catálogo só no direct dificultam o pedido.", "sol": "Páginas leves, com categorias, preços e o pedido indo direto para o WhatsApp.", "imgs": [{"src": "/img/v8/lay-brasa.webp", "alt": "Cardápio digital da Brasa 77"}, {"src": "/img/v8/lay-vertice.webp", "alt": "Catálogo da loja Vértice"}], "video": null, "link": ["/sites/", "Ver na página de Sites"]}, "apps": {"name": "Três apps para negócios locais", "cat": "Aplicativos", "badge": "Projeto conceitual", "prob": "Negócios que dependem de agendamento, pedido ou vitrine perdem clientes no vai e vem de mensagens.", "sol": "Três aplicativos com identidade própria e 3 telas cada: boas-vindas, tela principal e a função que resolve o problema (agendar, pedir, comprar).", "imgs": [{"src": "/img/pf/app-navalha.webp", "alt": "Telas do app Navalha Norte"}, {"src": "/img/pf/app-brasa.webp", "alt": "Telas do app Brasa 77"}, {"src": "/img/pf/app-vertice.webp", "alt": "Telas do app Vértice"}], "video": null, "link": ["/aplicativos/", "Testar os protótipos"]}, "ia-demo": {"name": "Atendente virtual Navalha Norte", "cat": "Agentes de IA", "badge": "Projeto conceitual", "prob": "A barbearia perde horários porque não consegue responder enquanto atende.", "sol": "Um roteiro de atendimento que responde horários e preços, oferece horários livres e confirma o agendamento.", "imgs": [{"src": "/img/v8/ia-demo.webp", "alt": "Conversa de demonstração com a atendente virtual da barbearia fictícia Navalha Norte"}], "video": null, "link": ["/agente-ia/#demo", "Testar a demonstração"]}, "kora": {"name": "KORA Skin", "cat": "Publicidade 3D", "badge": "Projeto conceitual", "prob": "Marca pequena de cosméticos precisa de foto de produto com cara de marca grande, sem estúdio fotográfico.", "sol": "Modelagem e iluminação 3D no Blender: um packshot para anúncio e um giro de 5 segundos para Reels e stories.", "imgs": [{"src": "/img/pf/kora-1.webp", "alt": "Pote de sérum KORA em 3D sobre superfície refletiva roxa"}, {"src": "/img/pf/kora-2.webp", "alt": "Versão vertical do packshot KORA para feed"}], "video": {"src": "/img/pf/kora-giro.mp4", "poster": "/img/pf/kora-1-800.webp", "label": "Giro 3D do pote KORA"}, "link": null}, "nomade-motion": {"name": "Nômade: abertura animada", "cat": "Motion graphics", "badge": "Projeto conceitual", "prob": "Logo parado passa despercebido no início de um vídeo ou de um Reels.", "sol": "Animação curta em que o traço do grão de café se desenha e revela o nome e a assinatura da marca.", "imgs": [{"src": "/img/pf/nomade-motion.webp", "alt": "Quadro final da animação: logo Nômade Café & Torra"}], "video": {"src": "/img/pf/nomade-motion.mp4", "poster": "/img/pf/nomade-motion-800.webp", "label": "Animação de abertura da marca Nômade"}, "link": null}, "raiz-motion": {"name": "Raiz Açaí: anúncio animado", "cat": "Motion design", "badge": "Projeto conceitual", "prob": "Anúncio parado passa batido no feed.", "sol": "Animação curta: o produto entra, o título aparece e o preço e o botão fecham a peça.", "imgs": [{"src": "/img/pf/poster-raiz.webp", "alt": "Quadro final do anúncio animado da Raiz Açaí"}], "video": null, "link": ["/servicos/#motion", "Ver a animação"]}}</script>
 <footer class="foot">
   <div class="container">
     <div class="foot__mast"><img src="/img/logo.png" alt="" width="64" height="56"><div><b>MPMC ARTS</b><span>Design que vende. Passos, Minas Gerais, com atendimento online para todo o Brasil.</span></div></div>
     <div class="foot__cols">
-      <div><h4>Serviços</h4><ul><li><a href="/servicos/">Design e identidade visual</a></li><li><a href="/sites/">Sites e landing pages</a></li><li><a href="/aplicativos/">Aplicativos mobile</a></li><li><a href="/agente-ia/">IA e automação</a></li></ul></div>
-      <div><h4>Estúdio</h4><ul><li><a href="/portfolio/">Portfólio</a></li><li><a href="/#processo">Como trabalhamos</a></li><li><a href="/#precos">Preços</a></li><li><a href="/#duvidas">Dúvidas</a></li></ul></div>
-      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5535998685089?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20MPMC%20ARTS." target="_blank" rel="noopener" data-track="whatsapp" data-place="rodape">WhatsApp (35) 9 9868-5089</a></li><li><a href="https://www.instagram.com/mpmc.arts/" target="_blank" rel="noopener">Instagram @mpmc.arts</a></li><li><a href="/#orcamento">Pedir orçamento</a></li></ul></div>
-      <div><h4>Informações</h4><ul><li><a href="/privacidade/">Privacidade</a></li><li><a href="/portfolio/#creditos">Créditos de imagens</a></li></ul></div>
+      <div><h2>Serviços</h2><ul><li><a href="/artes-e-posts/">Artes e Posts</a></li><li><a href="/agente-ia/">Agentes de IA</a></li><li><a href="/sites/">Criação de Sites</a></li><li><a href="/aplicativos/">Aplicativos</a></li><li><a href="/servicos/">Mais Serviços</a></li></ul></div>
+      <div><h2>Estúdio</h2><ul><li><a href="/portfolio/">Portfólio</a></li><li><a href="/sobre/">Sobre a MPMC</a></li><li><a href="/contato/">Pedir orçamento</a></li></ul></div>
+      <div><h2>Contato</h2><ul><li><a href="https://wa.me/5535998685089?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20MPMC%20ARTS." target="_blank" rel="noopener" data-track="whatsapp" data-place="rodape">WhatsApp (35) 9 9868-5089</a></li><li><a href="https://www.instagram.com/mpmc.arts/" target="_blank" rel="noopener">Instagram @mpmc.arts</a></li><li>Passos, MG</li></ul></div>
+      <div><h2>Informações</h2><ul><li><a href="/privacidade/">Privacidade</a></li><li><a href="/portfolio/#creditos">Créditos de imagens</a></li></ul></div>
     </div>
     <div class="foot__base"><span>© 2026 MPMC ARTS. Passos, MG.</span><span>Projetos marcados como conceituais usam marcas fictícias criadas pelo estúdio.</span></div>
   </div>
