@@ -728,14 +728,14 @@ def portfolio(works):
     fbtn = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-filter="{k}">{t}</button>' for i, (k, t) in enumerate(cats))
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Portfólio MPMC ARTS", "url": f"{SITE}/portfolio/", "isPartOf": {"@id": f"{SITE}/#site"}}, bc_ld('Portfólio', '/portfolio/')]}
     credits = ('Fotografias usadas dentro das peças conceituais: Unsplash (licença Unsplash), lista completa em /portfolio/creditos.txt. '
-               'Logos, layouts, telas e marcas fictícias: MPMC ARTS.')
+               'Logos, layouts, telas e marcas fictícias: MPMC ARTS. Logo e fotos da Gelatto: Gelatto Açaí e Sorveteria.')
     page = head('Portfólio | MPMC ARTS: artes, identidade, sites, apps, IA, motion e 3D',
                 'Projetos da MPMC ARTS em artes, identidade visual, sites, aplicativos, agentes de IA, motion e 3D. Demonstrações identificadas com marcas fictícias.',
                 '/portfolio/', ld, ('/css/apps.css',)) + nav('/portfolio/') + f'''<main id="conteudo">
 <section class="page-hero page-hero--short" aria-labelledby="pf-t"><div class="container">
   {crumbs('Portfólio')}
   <h1 id="pf-t">Portfólio.</h1>
-  <p class="lead">Demonstrações com marcas fictícias, criadas pelo estúdio para mostrar cada serviço, e peças reais da própria MPMC. Cada projeto mostra o problema, a solução e o que dá para explorar.</p>
+  <p class="lead">Trabalho para cliente, peças reais da própria MPMC e demonstrações com marcas fictícias, criadas pelo estúdio para mostrar cada serviço. Cada projeto mostra o problema, a solução e o que dá para explorar.</p>
 </div></section>
 <section class="section section--tight" aria-label="Projetos"><div class="container">
   <div class="filters" role="group" aria-label="Filtrar por categoria">{fbtn}</div>
@@ -864,7 +864,10 @@ def build_works():
     works = [by[k] if k in by else {'criativos': criativos, 'layouts': layouts, 'ia-demo': ia}[k] for k in order]
     for x in extra:
         x = dict(x); x['imgs'] = [tuple(i) for i in x['imgs']]
-        works.append(x)
+        if x.get('first'):
+            works.insert(0, x)
+        else:
+            works.append(x)
         if x['id'] == 'nomade-motion':
             works.append(motion_acai)
     return works

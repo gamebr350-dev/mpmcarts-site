@@ -130,8 +130,9 @@ document.documentElement.classList.add('js');
         gal.textContent = '';
         if (w.video) {
           var v = document.createElement('video');
-          v.src = w.video.src; v.poster = w.video.poster || ''; v.controls = true; v.muted = true; v.playsInline = true; v.loop = true; v.preload = 'metadata';
+          v.src = w.video.src; v.poster = w.video.poster || ''; v.controls = true; v.muted = !w.video.sound; v.playsInline = true; v.loop = true; v.preload = 'metadata';
           v.setAttribute('aria-label', w.video.label || w.name);
+          if (w.video.vertical) v.className = 'is-vertical';
           gal.appendChild(v);
         }
         w.imgs.forEach(function (im) {

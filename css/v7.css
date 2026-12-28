@@ -196,6 +196,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pdlg__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
 .pdlg__gal { display: grid; gap: 10px; padding: 10px; max-height: calc(100dvh - 32px); overflow: auto; }
 .pdlg__gal img, .pdlg__gal video { width: 100%; border-radius: 16px; background: var(--color-paper-3); }
+.pdlg__gal video.is-vertical { width: auto; max-width: 100%; height: min(78dvh, 860px); aspect-ratio: 9 / 16; margin-inline: auto; }
 .pdlg__txt { padding: 40px 36px; position: relative; overflow: auto; max-height: calc(100dvh - 32px); }
 .pdlg__txt h3 { font-size: 1.9rem; margin: 6px 0 16px; }
 .pdlg__txt dl { margin: 22px 0 0; }
