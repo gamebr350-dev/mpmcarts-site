@@ -247,7 +247,7 @@ def solve_html():
 
 def work_card(w, base='/img/pf/'):
     size = {'wide': ' work--wide', 'half': ' work--half'}.get(w['size'], '')
-    real = ' work__badge--real' if w['badge'] == 'Peça real' else ''
+    real = ' work__badge--real' if w['badge'] in ('Peça real', 'Cliente real') else ''
     cover = w['imgs'][0][0]
     if cover.startswith('../'):
         src = '/img/' + cover[3:] + '.webp'; srcset = ''

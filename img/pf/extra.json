@@ -1,4 +1,9 @@
 [
+ {"id":"gelatto","first":true,"cat":"Vídeo publicitário","f":"motion","name":"Gelatto Açaí e Sorveteria","line":"Vídeo vertical de 29 segundos, com narração e trilha.","badge":"Cliente real","size":"",
+  "imgs":[["gelatto","Três cenas do vídeo da Gelatto: a logo, o copo de açaí e a fachada animada"]],
+  "prob":"A sorveteria, de Passos, precisava mostrar o açaí, o delivery e onde fica a loja em um vídeo curto.",
+  "sol":"Motion 2D em formato vertical com as fotos reais dos açaís, o caminho do delivery, a fachada animada e o contato no final.",
+  "video":{"src":"/img/pf/gelatto-motion.mp4","poster":"/img/pf/gelatto-poster.webp","label":"Vídeo publicitário da Gelatto Açaí e Sorveteria","vertical":true,"sound":true},"link":null},
  {"id":"kora","cat":"Publicidade 3D","f":"3d","name":"KORA Skin","line":"Packshot 3D de produto feito no Blender.","badge":"Projeto conceitual","size":"",
   "imgs":[["kora-1","Pote de sérum KORA em 3D sobre superfície refletiva roxa"],["kora-2","Versão vertical do packshot KORA para feed"]],
   "prob":"Marca pequena de cosméticos precisa de foto de produto com cara de marca grande, sem estúdio fotográfico.",
