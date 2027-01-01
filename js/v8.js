@@ -236,6 +236,22 @@
       $$('.xsvc video').forEach(function (v) { vio.observe(v); });
     }
 
+    /* ---------- Vídeos em ciclo: rodam sem som quando aparecem, com botão de pausa ---------- */
+    $$('[data-loop]').forEach(function (v) {
+      var wrap = v.closest('[data-loopwrap]'), btn = $('[data-loop-toggle]', wrap), stopped = mqReduce.matches;
+      function play() { v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      function paint() { wrap.classList.toggle('is-playing', !v.paused); btn.setAttribute('aria-label', v.paused ? 'Reproduzir o vídeo sem som' : 'Pausar o vídeo'); }
+      v.addEventListener('play', paint); v.addEventListener('pause', paint);
+      btn.addEventListener('click', function () { stopped = !v.paused; if (stopped) v.pause(); else play(); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { if (!x.isIntersecting) v.pause(); else if (!stopped) play(); }); }, { threshold: 0.3 }).observe(v);
+    });
+
+    /* ---------- Exemplos com som: um de cada vez ---------- */
+    var solos = $$('[data-solo]');
+    solos.forEach(function (v) {
+      v.addEventListener('play', function () { solos.forEach(function (o) { if (o !== v) o.pause(); }); track('motion_play', { video: v.getAttribute('aria-label') }); });
+    });
+
     /* ---------- Contato: monta a mensagem, a pessoa revisa e envia ---------- */
     var cf = document.getElementById('contact-form');
     if (cf) {

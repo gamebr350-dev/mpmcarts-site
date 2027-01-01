@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Gera o site v8 (MPMC ARTS 2.0, multipáginas com 3D interativo).
-Páginas: /, /artes-e-posts/, /agente-ia/, /sites/, /aplicativos/, /servicos/ (Mais Serviços), /portfolio/, /sobre/, /contato/.
+Páginas: /, /artes-e-posts/, /motions/, /agente-ia/, /sites/, /servicos/ (Mais Serviços), /portfolio/, /sobre/, /contato/.
 Uso: python3 tools/site8.py   (na raiz do repositório)"""
 import re
 import html, json, os, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from apps_markup import APPS, phone  # noqa: E402
-import site7  # noqa: E402  (reaproveita dados do portfólio, diálogo e demo de apps)
-from site7 import CSP, SITE, WA, wa, works_data, dialog, appdemo_html  # noqa: E402
+import site7  # noqa: E402  (reaproveita dados do portfólio e diálogo)
+from site7 import CSP, SITE, WA, wa, works_data, dialog  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 e = html.escape
@@ -16,15 +15,15 @@ e = html.escape
 # ---------- Serviços e mensagens de contato ----------
 SERV = {
     'artes': ('Artes e posts', 'Olá! Quero melhorar as artes e os posts da minha empresa.'),
+    'motion': ('Motion (vídeo animado)', 'Olá! Quero um motion para divulgar a minha empresa.'),
     'ia': ('Agente de IA', 'Olá! Quero um agente de IA para automatizar o atendimento da minha empresa.'),
     'sites': ('Criação de site', 'Olá! Quero criar um site profissional para a minha empresa.'),
-    'apps': ('Aplicativo', 'Olá! Quero conversar sobre um aplicativo para a minha empresa.'),
     'identidade': ('Identidade visual e logotipo', 'Olá! Quero criar ou renovar a identidade visual da minha empresa.'),
-    'motion': ('Motion e vídeo', 'Olá! Quero um vídeo animado para divulgar a minha empresa.'),
     'mais': ('Outros serviços', 'Olá! Quero saber mais sobre os outros serviços da MPMC ARTS.'),
 }
-MAIN = [('/artes-e-posts/', 'Artes e Posts', 'Posts, stories e campanhas'), ('/agente-ia/', 'Agentes de IA', 'Atendimento automático no WhatsApp'),
-        ('/sites/', 'Criação de Sites', 'Sites, landing pages e cardápios'), ('/aplicativos/', 'Aplicativos', 'Apps para pedidos e agendamentos')]
+MAIN = [('/artes-e-posts/', 'Artes e Posts', 'Posts, stories e campanhas'), ('/motions/', 'Motions', 'Vídeos animados para Reels e anúncios'),
+        ('/agente-ia/', 'Agentes de IA', 'Atendimento automático no WhatsApp'),
+        ('/sites/', 'Criação de Sites', 'Sites, landing pages e cardápios')]
 MORE = [('/servicos/', 'Mais Serviços'), ('/sobre/', 'Sobre'), ('/contato/', 'Contato')]
 
 
@@ -224,25 +223,6 @@ def laptop_html():
     </figure>'''
 
 
-def phone3d_html(app=None, label='Smartphone 3D com o aplicativo conceitual'):
-    app = app or APPS[0]
-    ph = phone(app, '/img/apps', '1', label=f'Telas do aplicativo conceitual {app["name"]}').replace('loading="lazy"', 'loading="eager"')
-    names = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-p3d-go="{i + 1}">{e(s)}</button>' for i, s in enumerate(app['screens']))
-    return f'''<figure class="p3dwrap" data-p3dwrap>
-      <div class="p3d" data-p3d role="group" aria-label="{e(label)} {e(app['name'])}">
-        <div class="p3d__body" data-p3d-body>
-          <div class="p3d__face p3d__front">{ph}</div>
-          <div class="p3d__face p3d__back" aria-hidden="true"><span class="p3d__cam"><i></i><i></i><i></i></span><span class="p3d__logo">{e(app['name'])}</span></div>
-          <span class="p3d__side p3d__side--l" aria-hidden="true"></span><span class="p3d__side p3d__side--r" aria-hidden="true"></span>
-          <span class="p3d__side p3d__side--t" aria-hidden="true"></span><span class="p3d__side p3d__side--b" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="p3d__ctrl"><div class="seg" role="group" aria-label="Telas do aplicativo">{names}</div>
-        <div class="p3d__turn"><button type="button" class="btn btn--ghost btn--sm" data-p3d-turn="-1" aria-label="Girar para a esquerda">↺</button><button type="button" class="btn btn--ghost btn--sm" data-p3d-turn="1" aria-label="Girar para a direita">↻</button></div></div>
-      <figcaption>{e(app['name'])} ({e(app['seg'].lower())}): protótipo conceitual, marca fictícia. <span class="hint-mouse">Arraste para girar e clique na tela para navegar.</span><span class="hint-touch">Arraste para girar e toque na tela para navegar.</span></figcaption>
-    </figure>'''
-
-
 WA_CHAT = [  # conversa fictícia: cliente (out, verde) e agente de IA da Raiz Açaí (in)
     ('out', 'Oi! Vocês entregam no Centro?', '19:02'),
     ('in', 'Oi! Entregamos sim, em até 40 minutos. Quer ver o cardápio?', '19:02'),
@@ -305,10 +285,19 @@ def motion_ad_html():
       <button type="button" class="btn btn--ghost btn--sm mad__toggle" data-mad-toggle aria-pressed="false">Pausar animação</button>'''
 
 
+def loop_html(name, label, cap):
+    """Vídeo curto sem som que roda em ciclo só quando aparece, com botão de pausa."""
+    return f'''<figure class="loop" data-loopwrap>
+      <div class="loop__frame"><video src="/img/motion/{name}.mp4" poster="/img/motion/{name}-poster.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="{e(label)}" data-loop></video>
+        <button type="button" class="loop__btn" data-loop-toggle aria-label="Reproduzir o vídeo sem som"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+      <figcaption>{e(cap)}</figcaption>
+    </figure>'''
+
+
 # ---------- Páginas ----------
 EMPRESA_LD = {"@type": "ProfessionalService", "@id": f"{SITE}/#empresa", "name": "MPMC ARTS", "slogan": "Design que vende.",
               "url": f"{SITE}/", "logo": f"{SITE}/img/logo.png", "image": f"{SITE}/img/og.jpg",
-              "description": "Estúdio de design e tecnologia em Passos, MG: artes e posts para redes sociais, agentes de IA, criação de sites e aplicativos para empresas de todo o Brasil.",
+              "description": "Estúdio de design e tecnologia em Passos, MG: artes e posts para redes sociais, vídeos motion, agentes de IA e criação de sites para empresas de todo o Brasil.",
               "telephone": "+55-35-99868-5089", "priceRange": "A partir de R$ 150",
               "address": {"@type": "PostalAddress", "addressLocality": "Passos", "addressRegion": "MG", "addressCountry": "BR"},
               "areaServed": [{"@type": "City", "name": "Passos"}, {"@type": "State", "name": "Minas Gerais"}, {"@type": "Country", "name": "Brasil"}],
@@ -316,18 +305,18 @@ EMPRESA_LD = {"@type": "ProfessionalService", "@id": f"{SITE}/#empresa", "name":
 
 
 def home(works_all):
-    teaser = [w for w in works_all if w['id'] in ('artes', 'apps', 'kora')]
+    teaser = [w for w in works_all if w['id'] in ('artes', 'odonto', 'kora')]
     cards = ''.join(work_card(w) for w in teaser)
     rows = [
-        ('02', 'Agentes de IA', '/agente-ia/', 'ia', 'Seu atendimento não para quando você está ocupado.',
+        ('02', 'Motions', '/motions/', 'motion', 'Seu produto em movimento, para o cliente parar e olhar.',
+         'Vídeos animados para Reels, stories e anúncios, em 2D ou em 3D com narração.',
+         ['A partir de R$ 150', 'Desconto fechando 2 ou 3 vídeos', 'Vertical, pronto para postar'], 'Quero um motion', 'mini-video'),
+        ('03', 'Agentes de IA', '/agente-ia/', 'ia', 'Seu atendimento não para quando você está ocupado.',
          'Um agente responde dúvidas, orienta e organiza pedidos no WhatsApp, conforme as regras da sua empresa.',
          ['Respostas a dúvidas frequentes', 'Agendamentos e pedidos organizados', 'Chama você quando precisa'], 'Quero um agente de IA', 'mini-chat'),
-        ('03', 'Criação de Sites', '/sites/', 'sites', 'Sua empresa encontrada e levada a sério.',
+        ('04', 'Criação de Sites', '/sites/', 'sites', 'Sua empresa encontrada e levada a sério.',
          'Um site próprio mostra seus serviços, responde o básico e leva o cliente direto para a conversa.',
          ['Institucional, landing page ou cardápio', 'Feito para o celular', 'Preparado para o Google'], 'Quero meu site', 'mini-laptop'),
-        ('04', 'Aplicativos', '/aplicativos/', 'apps', 'Pedidos e agendamentos no celular do cliente.',
-         'Para negócios com rotina de pedidos, agenda ou catálogo. Avaliamos antes se um app é mesmo o melhor caminho.',
-         ['Agendamentos e pedidos', 'Catálogo e área do cliente', 'Painel para a sua equipe'], 'Quero um aplicativo', 'mini-phone'),
     ]
     rh = ''
     for n, name, href, key, title, text, items, lab, mini in rows:
@@ -337,24 +326,24 @@ def home(works_all):
         elif mini == 'mini-laptop':
             media = '<div class="mini mini--laptop" data-tilt aria-hidden="true"><div class="laptop__lid"><div class="laptop__screen"><img src="/img/v8/lay-brasa.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></div></div><div class="laptop__base"></div></div>'
         else:
-            media = f'<div class="mini mini--phone" data-tilt aria-hidden="true">{phone(APPS[1], "/img/apps", "2").replace("role=\"group\" ", "")}</div>'
+            media = loop_html('acai', 'Trecho do vídeo da Gelatto Açaí e Sorveteria: o copo de açaí gira e os morangos caem', 'Trecho do vídeo da Gelatto, de Passos. Cliente real.')
         rh += f'''<article class="svc">
         <div class="svc__txt"><span class="svc__n">{n}</span><h3><a href="{href}">{e(name)}</a></h3><p class="svc__title">{e(title)}</p><p>{e(text)}</p><ul class="svc__list">{lis}</ul>
-          <div class="svc__acts">{cta(key, lab, 'home-' + key, 'btn btn--ghost')}<a class="link" href="{href}">{e({'ia': 'Testar a demonstração', 'sites': 'Ver os layouts', 'apps': 'Girar o smartphone 3D'}[key])}</a></div></div>
+          <div class="svc__acts">{cta(key, lab, 'home-' + key, 'btn btn--ghost')}<a class="link" href="{href}">{e({'ia': 'Testar a demonstração', 'sites': 'Ver os layouts', 'motion': 'Ver os vídeos e os valores'}[key])}</a></div></div>
         {media}
       </article>'''
     ld = {"@context": "https://schema.org", "@graph": [EMPRESA_LD,
           {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "MPMC ARTS", "inLanguage": "pt-BR", "publisher": {"@id": f"{SITE}/#empresa"}}]}
     benefits = ['Artes para Instagram', 'Posts e stories', 'Criativos para anúncios', 'Padronização visual', 'Campanhas promocionais', 'Divulgação de produtos e serviços']
-    page = head('MPMC ARTS | Artes, posts, sites, apps e IA em Passos MG',
-                'Artes e posts profissionais para empresas de Passos e de todo o Brasil. Também criamos agentes de IA para WhatsApp, sites e aplicativos.',
-                '/', ld, ('/css/apps.css',), '/img/v8/poster-raiz-480.webp') + nav('/') + f'''<main id="conteudo">
+    page = head('MPMC ARTS | Artes, posts, motions, sites e IA em Passos MG',
+                'Artes e posts profissionais para empresas de Passos e de todo o Brasil. Também criamos vídeos motion, agentes de IA para WhatsApp e sites.',
+                '/', ld, (), '/img/v8/poster-raiz-480.webp') + nav('/') + f'''<main id="conteudo">
 <section class="hero hero8" aria-labelledby="hero-t">
   <div class="container hero8__grid">
     <div>
       <p class="hero__tag"><img src="/img/logo.png" alt="" width="26" height="23">Design que vende.</p>
       <h1 id="hero-t">Posts à altura do que você vende.</h1>
-      <p class="lead">Artes, posts e campanhas para pequenas e médias empresas. E, quando o negócio pede mais, agentes de IA, sites e aplicativos.</p>
+      <p class="lead">Artes, posts e campanhas para pequenas e médias empresas. E, quando o negócio pede mais, vídeos motion, agentes de IA e sites.</p>
       <div class="hero__acts">{cta('artes', 'Quero melhorar minhas artes', 'hero')}<a class="btn btn--ghost" href="#servicos">Ver todos os serviços</a></div>
     </div>
     {stack_html()}
@@ -378,9 +367,9 @@ def home(works_all):
 
 <section class="section section--deep" id="servicos" aria-labelledby="serv-t">
   <div class="container">
-    <div class="sec-head"><h2 id="serv-t">E quando o negócio pede mais.</h2><p>Atendimento automático, site próprio e aplicativo. Cada um tem uma página com demonstração para você testar.</p></div>
+    <div class="sec-head"><h2 id="serv-t">E quando o negócio pede mais.</h2><p>Vídeo animado, atendimento automático e site próprio. Cada um tem uma página com exemplos para você ver e testar.</p></div>
     {rh}
-    <p class="svc__more">Também fazemos identidade visual, motion, vídeos, 3D de produto e tratamento de imagens. <a class="link" href="/servicos/">Ver mais serviços</a></p>
+    <p class="svc__more">Também fazemos identidade visual, edição de vídeos, 3D de produto e tratamento de imagens. <a class="link" href="/servicos/">Ver mais serviços</a></p>
   </div>
 </section>
 
@@ -594,76 +583,127 @@ def sites():
     write('/sites/', page)
 
 
-def aplicativos():
-    cases = [('Barbearia', ['Agendar com o barbeiro', 'Ver horários livres', 'Lembrete do horário']), ('Restaurante', ['Cardápio com fotos', 'Pedido e acompanhamento*', 'Cartão fidelidade']),
-             ('Academia', ['Planos e matrícula', 'Agendar aulas', 'Área do aluno']), ('Loja de roupas', ['Catálogo por categoria', 'Favoritos e ofertas', 'Checkout*']),
-             ('Prestador de serviços', ['Pedido de orçamento', 'Agenda', 'Histórico do cliente'])]
-    ch = ''.join(f'<li><b>{e(n)}</b><span>{e(", ".join(i))}</span></li>' for n, i in cases)
-    feats = [('Android e iOS', 'Na Google Play e, quando fizer parte do escopo, na App Store.'), ('Pedidos e encomendas', 'Com acompanhamento, quando integrado.'), ('Agendamentos', 'Horários, profissionais e lembretes.'),
-             ('Catálogos', 'Produtos e serviços por categoria.'), ('Painel administrativo', 'Para a sua equipe cadastrar e acompanhar.'), ('Integrações', 'Com sistemas que a empresa já usa, quando permitem.')]
-    fh = ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in feats)
-    play = [('Conta de desenvolvedor', 'Conta no Google Play Console com taxa única paga ao Google, verificação de nome e endereço legais, e-mail e telefone. Empresas também precisam do número D-U-N-S, gratuito.'),
-            ('Pacote AAB e assinatura', 'Apps novos vão no formato Android App Bundle, com a Assinatura de apps do Google Play.'),
-            ('Nível de API', 'Desde 31/08/2026, apps novos e atualizações precisam mirar o Android 16 (API 36) ou superior.'),
-            ('Privacidade e Segurança dos dados', 'Política de privacidade publicada e formulário Data Safety preenchido.'),
-            ('Classificação e permissões', 'Questionário de classificação e justificativa das permissões sensíveis.'),
-            ('Testes', 'Contas pessoais criadas depois de 13/11/2023 precisam de teste fechado com 12 testadores por 14 dias seguidos.'),
-            ('Revisão do Google', 'O prazo varia e a aprovação depende das políticas da loja.'),
-            ('Atualizações', 'Correções e atualizações exigidas por novas versões do Android.')]
-    ph = ''.join(f'<li><span><b>{e(a)}</b><span>{e(b)}</span></span></li>' for a, b in play)
-    faq = [('Quanto custa um aplicativo?', 'Depende das funções. Primeiro entendemos o negócio, avaliamos o que é viável e só então enviamos escopo, prazo e valor por escrito.'),
-           ('O app fica no meu nome?', 'O recomendado é publicar na conta de desenvolvedor da sua empresa. Ajudamos a criar e configurar a conta.'),
-           ('Tem mensalidade?', 'Apps com servidor, banco de dados ou notificações têm custos mensais. Eles aparecem no orçamento antes de fechar.'),
-           ('Vocês garantem a aprovação na loja?', 'Não. Quem aprova é o Google e a Apple. Preparamos o app para seguir as políticas e acompanhamos a revisão.'),
-           ('Dá para começar com um site?', 'Dá. Muitas vezes um site com agendamento ou catálogo resolve no começo, e o app vem depois.')]
-    ld = {"@context": "https://schema.org", "@graph": [service_ld('Desenvolvimento de aplicativos', 'Aplicativos Android e iOS para empresas', '/aplicativos/'),
-                                                       bc_ld('Aplicativos', '/aplicativos/'), faq_ld(faq)]}
-    page = head('Criação de aplicativos para empresas | MPMC ARTS, Passos MG',
-                'Aplicativos para pedidos, agendamentos e catálogos. Teste os protótipos, veja o smartphone 3D e entenda a publicação na Google Play.',
-                '/aplicativos/', ld, ('/css/apps.css',)) + nav('/aplicativos/') + f'''<main id="conteudo">
+MOTION_PRECOS = [  # nome, resumo, valor de 1 vídeo, itens, destaque
+    ('Motion 2D', 'Textos, logo e produto animados, com até 15 segundos.', 150,
+     ['Vídeo vertical para Reels e stories', 'Cores, letras e logo da sua marca', 'Arquivo pronto para postar'], False),
+    ('Motion 3D com narração', 'Produto ou cenário em 3D, com voz contando a oferta. A duração é combinada na proposta.', 350,
+     ['Cena em 3D feita para a sua marca', 'Narração e texto na tela', 'Arquivo pronto para postar'], True),
+]
+MOTION_DESC = [(1, 0), (2, 10), (3, 20)]  # quantidade de vídeos, desconto em %
+
+MOTION_EX = [  # nome, selo, tipo, vídeo, poster, descrição do vídeo, problema, solução
+    ('Gelatto Açaí e Sorveteria', 'Cliente real', '3D com narração, 34 segundos', '/img/pf/gelatto-ff.mp4', '/img/pf/gelatto-ff-poster.webp', 'Vídeo Frente Fria, da Gelatto Açaí e Sorveteria',
+     'No calor, toda sorveteria anuncia açaí. Era preciso chamar atenção logo no começo.',
+     'Uma previsão do tempo em 3D que termina numa frente fria de açaí, com horário, endereço e WhatsApp.'),
+    ('Por que usar motion', 'Peça da MPMC, com a marca fictícia Nuvê', '3D com narração, 38 segundos', '/img/motion/mpmc-porque.mp4', '/img/motion/mpmc-porque-poster.webp', 'Vídeo da MPMC ARTS que mostra o mesmo produto parado e em movimento, com marcas fictícias',
+     'O post parado passa direto no feed, mesmo quando o produto é bom.',
+     'A mesma lata ganha movimento, a câmera chega perto e o detalhe aparece.'),
+    ('Grão Norte', 'Projeto conceitual, marca fictícia', '2D com narração, 15 segundos', '/img/pf/graonorte-motion.mp4', '/img/pf/graonorte-motion-poster.webp', 'Motion narrado da marca fictícia Grão Norte',
+     'Uma cafeteria precisa explicar a assinatura mensal em poucos segundos.',
+     'O café acaba, o despertador toca e, com a assinatura, chega café novo todo mês. Cada frase vira uma cena.'),
+    ('Criação de sites', 'Peça da MPMC, com a marca fictícia Odonto Clara', 'Com narração, 29 segundos', '/img/motion/mpmc-sites.mp4', '/img/motion/mpmc-sites-poster.webp', 'Vídeo da MPMC ARTS sobre criação de sites, com simulação de marca fictícia',
+     'Falar que a empresa precisa de um site não convence ninguém.',
+     'O vídeo mostra o cliente procurando e achando o concorrente. Com um site, ele encontra a sua empresa.'),
+]
+
+
+def motions():
+    def brl(v):
+        return f'{v:.0f}'
+    faq = [('O que é um motion?', 'É um vídeo animado. Em vez de gravar com câmera, damos movimento ao seu produto, à sua logo e aos textos.'),
+           ('Quanto custa?', 'O motion 2D de até 15 segundos sai a partir de R$ 150 e o 3D com narração a partir de R$ 350. Duração, quantidade de cenas e narração no 2D mudam o valor, que vai por escrito antes de começar.'),
+           ('Como funciona o desconto?', 'Fechando 2 vídeos no mesmo pedido, você tem 10% de desconto no total. Fechando 3, o desconto é de 20%.'),
+           ('Preciso gravar alguma coisa?', 'Não. Fotos do produto e a logo já bastam para começar. No 3D, podemos modelar o produto.'),
+           ('Em quanto tempo fica pronto?', 'Depende da duração e das cenas. O prazo vem por escrito na proposta.'),
+           ('Como funciona o pagamento?', 'Você paga 50% no Pix para começar e o restante na entrega.')]
+    ph = ''
+    offers = []
+    for n, d, v, items, hl in MOTION_PRECOS:
+        offers.append({"@type": "Offer", "name": n, "priceCurrency": "BRL",
+                       "priceSpecification": {"@type": "PriceSpecification", "minPrice": str(v), "priceCurrency": "BRL"}})
+        lis = ''.join(f'<li>{e(x)}</li>' for x in items)
+        rows = ''
+        for q, off in MOTION_DESC[1:]:
+            total = q * v * (100 - off) / 100
+            rows += f'<div><dt>{q} vídeos <span class="mprice__off">{off}% de desconto</span></dt><dd><span>a partir de</span><b class="num">R$ {brl(total)}</b><span>R$ {brl(total / q)} cada</span></dd></div>'
+        msg = f'Olá! Quero um {n} para a minha empresa.'
+        ph += f'''<div class="price mprice{' price--hl' if hl else ''}"><h3>{e(n)}</h3><p>{e(d)}</p>
+      <p class="mprice__from">1 vídeo a partir de</p><p class="price__v num"><small>R$</small>{v}</p>
+      <dl class="mprice__more">{rows}</dl><ul>{lis}</ul>
+      <a class="btn{'' if hl else ' btn--ghost'}" href="{wa(msg)}" target="_blank" rel="noopener" data-track="whatsapp" data-service="motion-{v}" data-place="motions-precos">Quero este motion</a></div>'''
+    ex = ''
+    for n, badge, kind, src, poster, label, prob, sol in MOTION_EX:
+        ex += f'''<li class="mex"><div class="mex__v"><video src="{src}" poster="{poster}" width="720" height="1280" controls playsinline preload="none" aria-label="{e(label)}" data-solo></video></div>
+        <div class="mex__txt"><h3>{e(n)}</h3><p class="mex__kind">{e(badge)}. {e(kind)}.</p>
+          <dl><dt>Problema</dt><dd>{e(prob)}</dd><dt>Solução</dt><dd>{e(sol)}</dd></dl></div></li>'''
+    fmts = [('abertura', '<video src="/img/pf/nomade-motion.mp4" poster="/img/pf/nomade-motion-800.webp" muted loop playsinline preload="none" controls aria-label="Abertura animada da marca fictícia Nômade"></video>', 'Nômade, marca fictícia', 'Abertura de logo', 'A sua marca se desenha na tela em poucos segundos. Serve para o início e o fim de qualquer vídeo.'),
+            ('giro', '<video src="/img/pf/kora-giro.mp4" poster="/img/pf/kora-1-800.webp" muted loop playsinline preload="none" controls aria-label="Giro 3D do pote de sérum KORA, marca fictícia"></video>', 'KORA Skin, marca fictícia', 'Giro de produto', 'O produto em 3D, visto por todos os lados, com luz de estúdio.'),
+            ('oferta', motion_ad_html(), 'Raiz Açaí, marca fictícia', 'Oferta animada', 'Produto, preço e chamada entram um de cada vez, na ordem em que o cliente precisa ler.')]
+    fh = ''.join(f'<article class="xsvc" id="formato-{i}"><figure class="xsvc__media">{m}<figcaption>{e(c)}</figcaption></figure><div class="xsvc__txt"><h3>{e(t)}</h3><p>{e(d)}</p></div></article>' for i, m, c, t, d in fmts)
+    ld = {"@context": "https://schema.org", "@graph": [service_ld('Vídeos motion', 'Motion design 2D e 3D', '/motions/', offers), bc_ld('Motions', '/motions/'), faq_ld(faq)]}
+    page = head('Motions: vídeos animados 2D e 3D | MPMC ARTS, Passos MG',
+                'Vídeos motion para Reels, stories e anúncios. 2D a partir de R$ 150 e 3D com narração a partir de R$ 350, com desconto para 2 ou 3 vídeos.',
+                '/motions/', ld, (), '/img/motion/topo-poster.webp') + nav('/motions/') + f'''<main id="conteudo">
 <section class="page-hero" aria-labelledby="pg-t"><div class="container page-hero__grid">
-  <div>{crumbs('Aplicativos')}
-    <h1 id="pg-t">Seu processo vira aplicativo.</h1>
-    <p class="lead">Pedidos, agendamentos, catálogo e relacionamento com o cliente num app com a sua marca. Antes de começar, avaliamos se um app é mesmo o melhor caminho.</p>
-    <div class="hero__acts">{cta('apps', 'Quero um aplicativo para minha empresa', 'apps-hero')}<a class="btn btn--ghost" href="#testar">Testar os protótipos</a></div></div>
-  {phone3d_html()}
+  <div>{crumbs('Motions')}
+    <h1 id="pg-t">Seu produto em movimento.</h1>
+    <p class="lead">Motion é vídeo animado: seu produto, sua logo e seus textos ganham movimento, sem você precisar gravar. A partir de R$ 150, com desconto para quem fecha 2 ou 3.</p>
+    <div class="hero__acts">{cta('motion', 'Quero um motion', 'motions-hero')}<a class="btn btn--ghost" href="#exemplos">Ver os exemplos</a></div></div>
+  {loop_html('topo', 'Trechos de quatro vídeos da MPMC: o açaí da Gelatto, a lata Nuvê, o despertador da Grão Norte, o site da Odonto Clara e a logo da MPMC em 3D', 'Trechos de vídeos feitos pela MPMC. Nuvê, Grão Norte e Odonto Clara são marcas fictícias.')}
 </div></section>
 
-<section class="section section--deep" id="testar" aria-labelledby="t-t"><div class="container">
-  <div class="sec-head"><h2 id="t-t">Três conceitos para testar.</h2><p>Protótipos de portfólio com marcas fictícias. Não são apps publicados nem sistemas completos.</p></div>
-  {appdemo_html()}
-</div></section>
-
-<section class="section" aria-labelledby="c-t"><div class="container split">
-  <div><h2 id="c-t">O que um app faz pelo seu negócio.</h2><p class="lead">Exemplos por segmento. *Depende de integração com o sistema da loja.</p></div>
-  <ul class="tiles tiles--list">{ch}</ul>
-</div></section>
-
-<section class="section section--deep" aria-labelledby="f-t"><div class="container"><div class="sec-head"><h2 id="f-t">Recursos.</h2><p>Combinados conforme a necessidade e a viabilidade de cada projeto.</p></div><div class="feat">{fh}</div></div></section>
-
-<section class="section" id="google-play" aria-labelledby="gp-t">
-  <div class="container play">
-    <div><h2 id="gp-t">Da criação à Google Play.</h2>
-      <p class="lead play__lead">Ajudamos a preparar e enviar o app, conforme o escopo contratado. Estas são as exigências atuais do Google.</p>
-      <ol class="play__steps">{ph}</ol>
-      <p class="sources">Fontes oficiais: <a href="https://support.google.com/googleplay/android-developer/" target="_blank" rel="noopener">Central de Ajuda do Play Console</a> e <a href="https://developer.android.com/distribute/console" target="_blank" rel="noopener">Android Developers</a>. Conferido em dezembro de 2026.</p>
-    </div>
-    <aside class="play__aside">
-      <figure class="hl-wrap"><div class="hl-fig" data-hairline="padlock" role="img" aria-label="Cadeado que se abre quando o ponteiro chega perto"></div><figcaption>Segurança dos dados vem antes da publicação.</figcaption></figure>
-      <div class="notice"><b>O que não prometemos</b><ul><li>Aprovação garantida: quem aprova é o Google.</li><li>Selo ou parceria com o Google: não temos.</li><li>Apps publicados em nosso nome: hoje a MPMC não tem apps na loja.</li></ul></div>
-    </aside>
+<section class="section section--deep" aria-labelledby="pr-t"><div class="container">
+  <div class="sec-head"><h2 id="pr-t">O mesmo produto, parado e em movimento.</h2></div>
+  <div class="duo">
+    <div class="duo__side"><figure class="loop loop--still"><div class="loop__frame"><img src="/img/motion/lata-parada.webp" alt="Post parado com a foto da lata Nuvê no feed" width="540" height="960" loading="lazy" decoding="async"></div><figcaption>Nuvê, marca fictícia.</figcaption></figure>
+      <div><h3>O problema</h3><p>O cliente passa o dedo e não para. A foto do produto fica igual a todas as outras do feed, e a oferta nem chega a ser lida.</p></div></div>
+    <div class="duo__side">{loop_html('lata', 'A mesma lata Nuvê em movimento, com gelo e a câmera chegando perto', 'Nuvê, marca fictícia.')}
+      <div><h3>A solução</h3><p>O movimento segura o olhar. A câmera chega perto, o detalhe aparece e a pessoa entende rápido o que você vende.</p></div></div>
   </div>
-</section>
+</div></section>
+
+<section class="section" id="exemplos" aria-labelledby="ex-t"><div class="container">
+  <div class="sec-head"><h2 id="ex-t">Vídeos que já fizemos.</h2><p>Aperte o play e ligue o som. Cada um nasceu de um problema diferente.</p></div>
+  <ul class="mexs">{ex}</ul>
+</div></section>
+
+<section class="section section--deep" id="valores" aria-labelledby="pc-t"><div class="container">
+  <div class="sec-head"><h2 id="pc-t">Valores.</h2><p>Quanto mais vídeos no mesmo pedido, menor o preço de cada um.</p></div>
+  <div class="prices prices--2">{ph}</div>
+  <p class="small mprice__note">Valores iniciais. No 2D, a narração é opcional e entra no orçamento. Duração e quantidade de cenas também mudam o preço, sempre informado por escrito antes de começar. 50% no Pix para começar e o restante na entrega.</p>
+</div></section>
+
+<section class="section" id="formatos" aria-labelledby="fm-t"><div class="container">
+  <div class="sec-head"><h2 id="fm-t">Outros formatos.</h2><p>Animações curtas, para usar sozinhas ou dentro de um vídeo maior.</p></div>
+  <div class="xgroup__grid xgroup__grid--3">{fh}</div>
+</div></section>
 
 <section class="section section--deep" aria-labelledby="hw-t"><div class="container">
   <div class="sec-head"><h2 id="hw-t">Como contratar.</h2></div>
-  {steps_html([('Conversa', 'Como funciona o seu atendimento.'), ('Avaliação', 'O que é viável e o que resolve melhor.'), ('Protótipo', 'Telas para você testar antes.'), ('Desenvolvimento', 'Com testes e apoio na publicação.')])}
+  {steps_html([('Conte a ideia', 'O produto, a oferta e onde o vídeo vai passar.'), ('Aprove o roteiro', 'Cenas, textos, prazo e valor por escrito.'), ('Veja a prévia', 'Você assiste e pede ajustes.'), ('Receba e poste', 'Arquivo final no tamanho certo.')])}
 </div></section>
-{faq_html(faq, 'Dúvidas sobre aplicativos.')}
-{end_band('Vamos ver se um app faz sentido?', 'Conte como funciona o seu atendimento. Se um site ou um agente de IA resolver melhor, dizemos isso também.', 'apps', 'Quero um aplicativo para minha empresa', 'apps-fim')}
+{faq_html(faq, 'Dúvidas sobre motions.')}
+{end_band('Vamos colocar seu produto em movimento?', 'Mande uma foto do produto e conte a oferta. O orçamento é gratuito.', 'motion', 'Quero um motion', 'motions-fim')}
 </main>
 ''' + footer()
-    write('/aplicativos/', page)
+    write('/motions/', page)
+
+
+def aplicativos_redirect():
+    """O endereço antigo continua funcionando e leva para Motions."""
+    write('/aplicativos/', f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motions | MPMC ARTS</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE}/motions/">
+<meta http-equiv="refresh" content="0; url=/motions/">
+</head>
+<body><p>Esta página mudou. <a href="/motions/">Ver a página de Motions</a>.</p></body>
+</html>
+''')
 
 
 def mais():
@@ -681,8 +721,6 @@ def mais():
              '<video src="/img/pf/kora-giro.mp4" poster="/img/pf/kora-1-800.webp" muted loop playsinline preload="none" controls aria-label="Giro 3D do pote de sérum KORA, marca fictícia"></video>', 'KORA Skin, marca fictícia'),
         ]),
         ('Vídeo', [
-            ('motion', 'Motion design 2D e 3D', 'Informações e produtos em vídeos animados que prendem a atenção.', 'Explica e divulga a oferta em poucos segundos.',
-             motion_ad_html(), 'Anúncio animado da Raiz Açaí, marca fictícia'),
             ('motion', 'Vídeos publicitários e edição', 'Cortes, ritmo e acabamento para Reels, stories e anúncios.', 'Vídeo no formato e no tempo de cada rede.',
              '<video src="/img/pf/nomade-motion.mp4" poster="/img/pf/nomade-motion-800.webp" muted loop playsinline preload="none" controls aria-label="Abertura animada da marca fictícia Nômade"></video>', 'Abertura Nômade, feita no After Effects'),
         ]),
@@ -696,7 +734,7 @@ def mais():
         cards = ''
         for i, (key, name, arg, strong, media, cap) in enumerate(items):
             slug = name.split(' ')[0].lower()
-            cards += f'''<article class="xsvc" id="{'motion' if 'Motion' in name else slug}">
+            cards += f'''<article class="xsvc" id="{slug}">
           <figure class="xsvc__media{' xsvc__media--tilt' if '<img' in media and 'cmp' not in media else ''}"{' data-tilt' if '<img' in media and 'cmp' not in media else ''}>{media}<figcaption>{e(cap)}</figcaption></figure>
           <div class="xsvc__txt"><h3>{e(name)}</h3><p>{e(arg)}</p><p class="xsvc__pf"><b>Ponto forte:</b> {e(strong)}</p>
             <a class="link" href="/contato/?servico={key}&amp;item={slug}" data-track="cta" data-service="{key}" data-place="mais-{slug}">Pedir orçamento</a></div>
@@ -704,9 +742,9 @@ def mais():
         gh += f'<section class="xgroup" aria-labelledby="g-{gname.lower()}"><h2 id="g-{gname.lower()}" class="xgroup__h">{e(gname)}</h2><div class="xgroup__grid">{cards}</div></section>'
     ld = {"@context": "https://schema.org", "@graph": [bc_ld('Mais Serviços', '/servicos/'),
           {"@type": "ItemList", "name": "Mais serviços da MPMC ARTS", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n} for i, n in enumerate(
-              ['Identidade visual e logotipo', 'Materiais gráficos', 'Tratamento e edição de imagens', '3D de produto', 'Motion design 2D e 3D', 'Vídeos publicitários e edição', 'Criativos para anúncios'])]}]}
-    page = head('Mais serviços: identidade, motion, vídeo e 3D | MPMC ARTS',
-                'Identidade visual, materiais gráficos, tratamento de imagens, 3D de produto, motion design, vídeos e criativos para anúncios.',
+              ['Identidade visual e logotipo', 'Materiais gráficos', 'Tratamento e edição de imagens', '3D de produto', 'Vídeos publicitários e edição', 'Criativos para anúncios'])]}]}
+    page = head('Mais serviços: identidade, vídeo e 3D | MPMC ARTS',
+                'Identidade visual, materiais gráficos, tratamento de imagens, 3D de produto, edição de vídeos e criativos para anúncios.',
                 '/servicos/', ld) + nav('/servicos/') + f'''<main id="conteudo">
 <section class="page-hero page-hero--short" aria-labelledby="pg-t"><div class="container">
   {crumbs('Mais Serviços')}
@@ -722,16 +760,16 @@ def mais():
 
 def portfolio(works):
     cards = ''.join(work_card(w) for w in works)
-    cats = [('todos', 'Todos'), ('publicidade', 'Artes e publicidade'), ('identidade', 'Identidade visual'), ('sites', 'Sites'), ('apps', 'Aplicativos'),
+    cats = [('todos', 'Todos'), ('publicidade', 'Artes e publicidade'), ('identidade', 'Identidade visual'), ('sites', 'Sites'),
             ('ia', 'Agentes de IA'), ('motion', 'Vídeos e motion'), ('3d', 'Projetos 3D')]
     cats = [c for c in cats if c[0] == 'todos' or any(w['f'] == c[0] for w in works)]
     fbtn = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-filter="{k}">{t}</button>' for i, (k, t) in enumerate(cats))
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Portfólio MPMC ARTS", "url": f"{SITE}/portfolio/", "isPartOf": {"@id": f"{SITE}/#site"}}, bc_ld('Portfólio', '/portfolio/')]}
     credits = ('Fotografias usadas dentro das peças conceituais: Unsplash (licença Unsplash), lista completa em /portfolio/creditos.txt. '
                'Logos, layouts, telas e marcas fictícias: MPMC ARTS. Logo e fotos da Gelatto: Gelatto Açaí e Sorveteria.')
-    page = head('Portfólio | MPMC ARTS: artes, identidade, sites, apps, IA, motion e 3D',
-                'Projetos da MPMC ARTS em artes, identidade visual, sites, aplicativos, agentes de IA, motion e 3D. Demonstrações identificadas com marcas fictícias.',
-                '/portfolio/', ld, ('/css/apps.css',)) + nav('/portfolio/') + f'''<main id="conteudo">
+    page = head('Portfólio | MPMC ARTS: artes, motions, identidade, sites, IA e 3D',
+                'Projetos da MPMC ARTS em artes, identidade visual, sites, agentes de IA, motion e 3D. Demonstrações identificadas com marcas fictícias.',
+                '/portfolio/', ld) + nav('/portfolio/') + f'''<main id="conteudo">
 <section class="page-hero page-hero--short" aria-labelledby="pf-t"><div class="container">
   {crumbs('Portfólio')}
   <h1 id="pf-t">Portfólio.</h1>
@@ -760,7 +798,7 @@ def sobre():
 <section class="page-hero" aria-labelledby="pg-t"><div class="container page-hero__grid">
   <div>{crumbs('Sobre a MPMC')}
     <h1 id="pg-t">Um estúdio pequeno, perto de você.</h1>
-    <p class="lead">A MPMC ARTS é o estúdio do designer Marcos, em Passos, Minas Gerais. Criamos artes, marcas, sites, aplicativos e agentes de IA para empresas daqui e de todo o Brasil, com atendimento online.</p>
+    <p class="lead">A MPMC ARTS é o estúdio do designer Marcos, em Passos, Minas Gerais. Criamos artes, marcas, motions, sites e agentes de IA para empresas daqui e de todo o Brasil, com atendimento online.</p>
     <p class="about__p">Quem cria é quem atende. No comercial, Marcos conta com a ajuda de um parceiro que conhece vendas de perto.</p></div>
   <figure class="about__fig" data-tilt><img src="/img/id-cover.webp" alt="Capa do manual de identidade visual da MPMC ARTS" width="1200" height="750" loading="eager" decoding="async"><figcaption>Identidade da própria MPMC ARTS. Peça real.</figcaption></figure>
 </div></section>
@@ -770,7 +808,7 @@ def sobre():
   <div class="pillars">
     <div><b>Atendimento direto</b><span>Você fala com quem cria, sem intermediário.</span></div>
     <div><b>Preço às claras</b><span>Valores e mensalidades informados antes de fechar.</span></div>
-    <div><b>Marca consistente</b><span>Post, site, app e IA com a mesma identidade.</span></div>
+    <div><b>Marca consistente</b><span>Post, vídeo, site e IA com a mesma identidade.</span></div>
     <div><b>Sinceridade</b><span>Se outro caminho resolve melhor, dizemos.</span></div>
   </div>
 </div></section>
@@ -797,7 +835,7 @@ def contato():
     ld = {"@context": "https://schema.org", "@graph": [EMPRESA_LD, bc_ld('Contato', '/contato/'),
           {"@type": "ContactPage", "name": "Contato MPMC ARTS", "url": f"{SITE}/contato/"}]}
     page = head('Contato e orçamento | MPMC ARTS, Passos MG',
-                'Peça um orçamento de artes, agente de IA, site ou aplicativo. Monte a mensagem, revise e envie pelo WhatsApp (35) 9 9868-5089.',
+                'Peça um orçamento de artes, motion, agente de IA ou site. Monte a mensagem, revise e envie pelo WhatsApp (35) 9 9868-5089.',
                 '/contato/', ld) + nav('/contato/') + f'''<main id="conteudo">
 <section class="page-hero page-hero--short" aria-labelledby="pg-t"><div class="container">
   {crumbs('Contato')}
@@ -859,8 +897,8 @@ def build_works():
               sol='Um roteiro de atendimento que responde horários e preços, oferece horários livres e confirma o agendamento.', link=('/agente-ia/#demo', 'Testar a demonstração'))
     motion_acai = dict(id='raiz-motion', cat='Motion design', f='motion', name='Raiz Açaí: anúncio animado', line='Animação leve que roda direto na página.', badge='Projeto conceitual', size='',
                        imgs=[('poster-raiz', 'Quadro final do anúncio animado da Raiz Açaí')], prob='Anúncio parado passa batido no feed.',
-                       sol='Animação curta: o produto entra, o título aparece e o preço e o botão fecham a peça.', link=('/servicos/#motion', 'Ver a animação'))
-    order = ['artes', 'criativos', 'nomade', 'mpmc', 'odonto', 'layouts', 'apps', 'ia-demo']
+                       sol='Animação curta: o produto entra, o título aparece e o preço e o botão fecham a peça.', link=('/motions/#formatos', 'Ver a animação'))
+    order = ['artes', 'criativos', 'nomade', 'mpmc', 'odonto', 'layouts', 'ia-demo']
     works = [by[k] if k in by else {'criativos': criativos, 'layouts': layouts, 'ia-demo': ia}[k] for k in order]
     for x in extra:
         x = dict(x); x['imgs'] = [tuple(i) for i in x['imgs']]
@@ -895,5 +933,5 @@ def privacidade():
 
 if __name__ == '__main__':
     works = build_works()
-    home(works); artes(); agente(); sites(); aplicativos(); mais(); portfolio(works); sobre(); contato(); privacidade()
+    home(works); artes(); motions(); agente(); sites(); aplicativos_redirect(); mais(); portfolio(works); sobre(); contato(); privacidade()
     print('ok')

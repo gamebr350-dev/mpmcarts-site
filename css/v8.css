@@ -395,3 +395,62 @@
 @media (max-width: 340px) { .foot__cols { grid-template-columns: minmax(0, 1fr); } }
 .foot .nw { white-space: nowrap; color: inherit; }
 @media (max-width: 600px) { .foot__base { padding-bottom: 72px; } }
+/* Motions: vídeo em ciclo, problema e solução, exemplos e valores */
+.loop { display: grid; gap: 12px; justify-items: center; margin: 0; }
+.loop__frame { position: relative; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #000; box-shadow: var(--shadow-lift); }
+.loop__frame video, .loop__frame img { width: 100%; height: 100%; object-fit: cover; }
+.loop__btn { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 10, 10, 0.72); color: #fff; cursor: pointer; }
+.loop__btn:hover { background: var(--color-accent); }
+.loop__btn svg { width: 22px; height: 22px; fill: currentColor; }
+.loop__btn .i-pause, .is-playing .loop__btn .i-play { display: none; }
+.is-playing .loop__btn .i-pause { display: inline; }
+.loop figcaption { font-size: var(--text-xs); color: var(--color-muted); text-align: center; max-width: 300px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); }
+.duo__side { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.duo__side h3 { margin-bottom: 10px; }
+.duo__side p { color: var(--color-ink-2); }
+.duo .loop { align-self: start; }
+.loop--still img { filter: saturate(0.75) brightness(0.82); }
+.mexs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.mex { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.mex__v { aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #000; }
+.mex__v video { width: 100%; height: 100%; object-fit: cover; }
+.mex__v video:focus-visible { outline-offset: -3px; }
+.mex__kind { margin-top: 4px; font-size: var(--text-sm); color: var(--color-muted); }
+.mex dl { margin: 14px 0 0; }
+.mex dt { font-size: var(--text-sm); font-weight: 700; color: var(--color-accent-text); }
+.mex dd { margin: 2px 0 12px; font-size: var(--text-sm); color: var(--color-ink-2); }
+.prices--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.section--deep .price { background-color: var(--color-paper); }
+.mprice .mprice__from { margin-top: 20px; color: var(--color-ink-2); }
+.mprice .price__v { margin-top: 6px; color: var(--color-ink); }
+.mprice__more { margin: 18px 0 22px; border-top: 1px solid var(--color-rule-2); }
+.mprice__more > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-rule-2); }
+.mprice__more dt { font-weight: 700; }
+.mprice__off { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-accent-text); }
+.mprice__more dd { margin: 0; text-align: right; }
+.mprice__more dd b { display: block; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.2; }
+.mprice__more dd span { font-size: var(--text-sm); color: var(--color-muted); }
+.mprice__note { margin-top: 22px; max-width: 74ch; }
+.xgroup__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page-hero + .section--deep { padding-top: var(--section); }
+@media (min-width: 961px) {
+  .xgroup__grid--3 .mad__t { font-size: 1.3rem; top: 24%; }
+  .xgroup__grid--3 .mad__p { font-size: 1.05rem; }
+  .xgroup__grid--3 .mad__b { padding: 6px 10px; }
+}
+@media (max-width: 1100px) {
+  .duo__side { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; text-align: center; }
+  .mexs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+}
+@media (max-width: 960px) { .xgroup__grid--3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .loop__frame { width: min(100%, 260px); }
+  .duo { gap: 16px; }
+  .duo__side { gap: 16px; text-align: left; justify-items: start; }
+  .duo__side p { font-size: var(--text-sm); line-height: 1.5; }
+  .prices--2 { grid-template-columns: minmax(0, 1fr); }
+  /* exemplos lado a lado, para passar com o dedo */
+  .mexs { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 12px; scroll-padding-inline: var(--gutter); }
+  .mex { flex: 0 0 76vw; scroll-snap-align: start; }
+}
