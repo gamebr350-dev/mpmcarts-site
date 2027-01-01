@@ -524,7 +524,7 @@ def agente():
 
 
 def sites():
-    faq = [('Quanto custa um site?', 'A manutenção custa R$ 59 por mês e o domínio .com.br R$ 40 por ano, a preço de custo. A criação tem desconto especial: chame no WhatsApp para saber.'),
+    faq = [('Quanto custa um site?', 'A manutenção custa R$ 59 por mês e o domínio .com.br R$ 40 por ano, a preço de custo. A criação custa R$ 600 para site de 1 página e R$ 1.200 para site de até 5 páginas.'),
            ('O que a manutenção cobre?', 'Hospedagem, certificado de segurança, backup e até 2 alterações por mês.'),
            ('Funciona bem no celular?', 'Sim. Todo site é desenhado primeiro para o celular, que é onde a maioria dos clientes chega.'),
            ('Vou aparecer no Google?', 'O site sai com a estrutura que o Google lê: títulos, descrições, mapa do site e dados da empresa. A posição na busca depende também da concorrência e do tempo.'),
@@ -568,7 +568,7 @@ def sites():
   <div class="pricebar">
     <div><h2 id="pc-t">Valores.</h2><p class="lead">Site tem mensalidade, e ela vem informada antes de fechar.</p></div>
     <div class="pricebar__v"><p class="price__v num"><small>R$</small>59<small>/mês</small></p><p>Hospedagem, segurança, backup e até 2 alterações por mês. Domínio .com.br: R$ 40 por ano.</p></div>
-    <div class="pricebar__v"><p class="pricebar__deal">Desconto especial na criação</p><p>Chame agora no WhatsApp e pergunte.</p><a class="btn" href="{wa('Olá! Quero saber do desconto especial na criação do site.')}" target="_blank" rel="noopener" data-track="whatsapp" data-service="sites" data-place="sites-preco">Chamar no WhatsApp</a></div>
+    <div class="pricebar__v"><p class="price__v num"><small>R$</small>600</p><p>Criação do site de 1 página. Site de até 5 páginas: R$ 1.200.</p><a class="btn" href="{wa('Olá! Quero um site para a minha empresa.')}" target="_blank" rel="noopener" data-track="whatsapp" data-service="sites" data-place="sites-preco">Chamar no WhatsApp</a></div>
   </div>
 </div></section>
 
