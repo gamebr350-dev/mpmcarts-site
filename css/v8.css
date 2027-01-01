@@ -454,3 +454,12 @@
   .mexs { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 12px; scroll-padding-inline: var(--gutter); }
   .mex { flex: 0 0 76vw; scroll-snap-align: start; }
 }
+/* exemplos: clientes em cima, com o texto ao lado; demais peças embaixo */
+@media (min-width: 601px) {
+  .mexs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 56px 24px; }
+  .mex { grid-column: span 2; }
+  .mex__v { width: min(100%, 280px); }
+  .mex--real { grid-column: span 3; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: center; align-content: center; }
+  .mex--real .mex__v { width: 100%; }
+}
+@media (min-width: 601px) and (max-width: 960px) { .mex--real { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; } }

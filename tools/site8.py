@@ -595,6 +595,9 @@ MOTION_EX = [  # nome, selo, tipo, vídeo, poster, descrição do vídeo, proble
     ('Gelatto Açaí e Sorveteria', 'Cliente real', '3D com narração, 34 segundos', '/img/pf/gelatto-ff.mp4', '/img/pf/gelatto-ff-poster.webp', 'Vídeo Frente Fria, da Gelatto Açaí e Sorveteria',
      'No calor, toda sorveteria anuncia açaí. Era preciso chamar atenção logo no começo.',
      'Uma previsão do tempo em 3D que termina numa frente fria de açaí, com horário, endereço e WhatsApp.'),
+    ('Alexandra Cerimonialista', 'Cliente real', '3D com narração, 37 segundos', '/img/pf/alexandra-casamentos.mp4', '/img/pf/alexandra-casamentos-poster.webp', 'Vídeo de casamentos da Alexandra Cerimonialista',
+     'Quem vai casar perde o sono com fornecedor, convidado e medo de esquecer algo.',
+     'O nó de preocupações se desfaz, a cerimônia se monta em 3D e o vídeo termina no WhatsApp dela.'),
     ('Por que usar motion', 'Peça da MPMC, com a marca fictícia Nuvê', '3D com narração, 38 segundos', '/img/motion/mpmc-porque.mp4', '/img/motion/mpmc-porque-poster.webp', 'Vídeo da MPMC ARTS que mostra o mesmo produto parado e em movimento, com marcas fictícias',
      'O post parado passa direto no feed, mesmo quando o produto é bom.',
      'A mesma lata ganha movimento, a câmera chega perto e o detalhe aparece.'),
@@ -633,7 +636,7 @@ def motions():
       <a class="btn{'' if hl else ' btn--ghost'}" href="{wa(msg)}" target="_blank" rel="noopener" data-track="whatsapp" data-service="motion-{v}" data-place="motions-precos">Quero este motion</a></div>'''
     ex = ''
     for n, badge, kind, src, poster, label, prob, sol in MOTION_EX:
-        ex += f'''<li class="mex"><div class="mex__v"><video src="{src}" poster="{poster}" width="720" height="1280" controls playsinline preload="none" aria-label="{e(label)}" data-solo></video></div>
+        ex += f'''<li class="mex{' mex--real' if badge == 'Cliente real' else ''}"><div class="mex__v"><video src="{src}" poster="{poster}" width="720" height="1280" controls playsinline preload="none" aria-label="{e(label)}" data-solo></video></div>
         <div class="mex__txt"><h3>{e(n)}</h3><p class="mex__kind">{e(badge)}. {e(kind)}.</p>
           <dl><dt>Problema</dt><dd>{e(prob)}</dd><dt>Solução</dt><dd>{e(sol)}</dd></dl></div></li>'''
     fmts = [('abertura', '<video src="/img/pf/nomade-motion.mp4" poster="/img/pf/nomade-motion-800.webp" muted loop playsinline preload="none" controls aria-label="Abertura animada da marca fictícia Nômade"></video>', 'Nômade, marca fictícia', 'Abertura de logo', 'A sua marca se desenha na tela em poucos segundos. Serve para o início e o fim de qualquer vídeo.'),
@@ -766,7 +769,7 @@ def portfolio(works):
     fbtn = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-filter="{k}">{t}</button>' for i, (k, t) in enumerate(cats))
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Portfólio MPMC ARTS", "url": f"{SITE}/portfolio/", "isPartOf": {"@id": f"{SITE}/#site"}}, bc_ld('Portfólio', '/portfolio/')]}
     credits = ('Fotografias usadas dentro das peças conceituais: Unsplash (licença Unsplash), lista completa em /portfolio/creditos.txt. '
-               'Logos, layouts, telas e marcas fictícias: MPMC ARTS. Logo e fotos da Gelatto: Gelatto Açaí e Sorveteria.')
+               'Logos, layouts, telas e marcas fictícias: MPMC ARTS. Logo e fotos da Gelatto: Gelatto Açaí e Sorveteria. Logo da Alexandra Cerimonialista: Alexandra Cerimonialista.')
     page = head('Portfólio | MPMC ARTS: artes, motions, identidade, sites, IA e 3D',
                 'Projetos da MPMC ARTS em artes, identidade visual, sites, agentes de IA, motion e 3D. Demonstrações identificadas com marcas fictícias.',
                 '/portfolio/', ld) + nav('/portfolio/') + f'''<main id="conteudo">
