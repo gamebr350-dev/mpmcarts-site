@@ -41,6 +41,10 @@ def ver(path):
         return path
 
 
+# Verificação do Google Search Console: sem ela o Google tira o acesso aos dados.
+GSC = '\n<meta name="google-site-verification" content="oba3D6IdWeWzs2TNfcPskrnSnJrdsKiggTNJ-wkGaNc">'
+
+
 def head(title, desc, path, ld, css=(), preload=None, robots='index,follow'):
     pre = f'<link rel="preload" href="{preload}" as="image" fetchpriority="high">\n' if preload else ''
     links = ''.join(f'<link rel="stylesheet" href="{ver(c)}">\n' for c in ('/css/v7.css', '/css/v8.css') + tuple(css))
@@ -54,7 +58,7 @@ def head(title, desc, path, ld, css=(), preload=None, robots='index,follow'):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{path}">
-<meta name="robots" content="{robots}">
+<meta name="robots" content="{robots}">{GSC if path == "/" else ""}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="MPMC ARTS">
