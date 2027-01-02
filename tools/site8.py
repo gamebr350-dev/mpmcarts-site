@@ -467,7 +467,7 @@ def artes():
 def agente():
     faq = [('O agente responde qualquer coisa?', 'Não. Ele responde o que a sua empresa definir: horários, preços, serviços, pedidos e agendamentos. O que sair disso vai para você.'),
            ('Funciona no meu WhatsApp?', 'Funciona com o WhatsApp da empresa. Na conversa inicial vemos qual integração serve para o seu caso.'),
-           ('Quanto custa?', 'R$ 150 por mês, que cobrem servidor, sistema e uso da IA, mais a implantação. Chame no WhatsApp para saber do desconto especial na implantação.'),
+           ('Quanto custa?', 'R$ 150 por mês, que cobrem servidor, sistema e uso da IA, mais a implantação, de R$ 900, paga uma vez só.'),
            ('E se o cliente quiser falar com uma pessoa?', 'O agente avisa você e passa a conversa adiante, com o resumo do que o cliente pediu.'),
            ('Dá para mudar as respostas depois?', 'Dá. Preços, horários e regras mudam e o agente é atualizado com eles.')]
     ld = {"@context": "https://schema.org", "@graph": [
@@ -508,7 +508,7 @@ def agente():
   <div class="pricebar">
     <div><h2 id="pc-t">Valores.</h2><p class="lead">Preço claro, sem surpresa no fim do mês.</p></div>
     <div class="pricebar__v"><p class="price__v num"><small>R$</small>150<small>/mês</small></p><p>Cobre servidor, sistema e uso da IA.</p></div>
-    <div class="pricebar__v"><p class="pricebar__deal">Desconto especial na implantação</p><p>Chame agora no WhatsApp e pergunte.</p><a class="btn" href="{wa('Olá! Quero saber do desconto especial na implantação do agente de IA.')}" target="_blank" rel="noopener" data-track="whatsapp" data-service="ia" data-place="ia-preco">Chamar no WhatsApp</a></div>
+    <div class="pricebar__v"><p class="price__v num"><small>R$</small>900</p><p>Implantação do agente, paga uma vez só.</p><a class="btn" href="{wa('Olá! Quero um agente de IA para a minha empresa.')}" target="_blank" rel="noopener" data-track="whatsapp" data-service="ia" data-place="ia-preco">Chamar no WhatsApp</a></div>
   </div>
 </div></section>
 
